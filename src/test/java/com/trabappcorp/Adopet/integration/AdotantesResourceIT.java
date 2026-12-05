@@ -1,12 +1,5 @@
 package com.trabappcorp.Adopet.integration;
 
-import static com.trabappcorp.Adopet.integration.AmbienteIntegracao.corpo;
-import static com.trabappcorp.Adopet.integration.AmbienteIntegracao.get;
-import static com.trabappcorp.Adopet.integration.AmbienteIntegracao.postForm;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -21,10 +14,17 @@ import javax.json.JsonValue;
 import javax.ws.rs.core.Form;
 import javax.ws.rs.core.Response;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
+import static com.trabappcorp.Adopet.integration.AmbienteIntegracao.corpo;
+import static com.trabappcorp.Adopet.integration.AmbienteIntegracao.get;
+import static com.trabappcorp.Adopet.integration.AmbienteIntegracao.postForm;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -80,9 +80,9 @@ class AdotantesResourceIT {
                 .param("cidade", "Rio de Janeiro")
                 .param("cpf", String.format("000.000.%03d-00", n))
                 .param("dataNascimento", "1990-05-10T00:00:00Z");
-        Response resposta = postForm("auth/register", form, null);
-        assertEquals(200, resposta.getStatus(), "pré-condição: cadastro de " + login);
-        resposta.close();
+        try (Response resposta = postForm("auth/register", form, null)) {
+            assertEquals(200, resposta.getStatus(), "pré-condição: cadastro de " + login);
+        }
         return login;
     }
 
@@ -269,9 +269,9 @@ class AdotantesResourceIT {
         String login = cadastrar("adotante");
         String token = login(login);
 
-        Response rejeitada = atualizar(token, new Form().param("raca", "Poodle").param("pesoMenor", "abc"));
-        assertEquals(400, rejeitada.getStatus());
-        rejeitada.close();
+        try (Response rejeitada = atualizar(token, new Form().param("raca", "Poodle").param("pesoMenor", "abc"))) {
+            assertEquals(400, rejeitada.getStatus());
+        }
 
         // Oráculo: o domínio. A requisição foi rejeitada, então nada dela deve valer.
         assertEquals(JsonValue.NULL, filtroViaApi(token).get("raca"),
@@ -307,9 +307,9 @@ class AdotantesResourceIT {
         assertEquals(401, getSemToken.getStatus());
         assertEquals("Token de autenticação ausente", corpo(getSemToken).getString("message"));
 
-        Response postSemToken = atualizar(null, new Form().param("raca", "Poodle"));
-        assertEquals(401, postSemToken.getStatus());
-        postSemToken.close();
+        try (Response postSemToken = atualizar(null, new Form().param("raca", "Poodle"))) {
+            assertEquals(401, postSemToken.getStatus());
+        }
     }
 
     @Test

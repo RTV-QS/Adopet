@@ -36,7 +36,9 @@ import JPA.EntityManagerSingleton;
  * AuthorizeFilter, AuthenticationResource, AdotantesResource, UsuarioDAO,
  * Hibernate e o banco. O que é substituído: só o MySQL, trocado pelo H2 em
  * modo de compatibilidade MySQL, com o esquema gerado pelo próprio Hibernate
- * a partir das entidades (hbm2ddl create-drop).
+ * a partir das entidades. O hbm2ddl usa "update" e não "create-drop": o banco
+ * em memória nasce vazio a cada JVM, então o resultado é o mesmo, mas sem os
+ * DROP CONSTRAINT iniciais que falhariam (e poluiriam o log) por falta das tabelas.
  *
  * O EntityManagerSingleton lê a unidade "persistenceUnit" sem aceitar outra
  * configuração, então a instância é criada aqui, com as propriedades de conexão
@@ -66,7 +68,7 @@ final class AmbienteIntegracao {
         props.put("hibernate.connection.username", "sa");
         props.put("hibernate.connection.password", "");
         props.put("hibernate.dialect", "org.hibernate.dialect.H2Dialect");
-        props.put("hibernate.hbm2ddl.auto", "create-drop");
+        props.put("hibernate.hbm2ddl.auto", "update");
         props.put("hibernate.show_sql", "false");
         props.put("hibernate.format_sql", "false");
         factory = Persistence.createEntityManagerFactory("persistenceUnit", props);
@@ -79,6 +81,8 @@ final class AmbienteIntegracao {
         Map<String, String> init = new HashMap<>();
         init.put("jersey.config.server.provider.packages", "com.trabappcorp.Adopet;filters");
         init.put("jersey.config.server.provider.classnames", JsonObjectProvider.class.getName());
+        // sem JAXB no classpath o WADL não funciona; desligado, o Jersey não avisa disso
+        init.put("jersey.config.server.wadl.disableWadl", "true");
         servidor = GrizzlyWebContainerFactory.create(base, ServletContainer.class, init);
 
         cliente = ClientBuilder.newClient().register(JsonObjectProvider.class);

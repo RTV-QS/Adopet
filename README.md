@@ -89,3 +89,34 @@ seguem rastreáveis.
 | [Lanchonete#12](https://github.com/RTV-QS/Lanchonete/issues/12) | Cadastro aceita senha composta apenas de espaços | CT-AL-08 |
 | [Lanchonete#13](https://github.com/RTV-QS/Lanchonete/issues/13) | Tela de login pede E-mail, mas o sistema autentica por nome de usuário | CT-AL-19 |
 | [Lanchonete#14](https://github.com/RTV-QS/Lanchonete/issues/14) | Conexões com o banco nunca são fechadas e esgotam o PostgreSQL | [Verificação de backend](https://github.com/RTV-QS/Lanchonete/blob/master/docs/entrega1/testes-manuais/CadastroLogin/verificacao-backend-cadastro-login.md) |
+
+## Entrega 2
+
+| Item | Artefato | Link |
+| --- | --- | --- |
+| Testes de integração | Classes de teste e planilhas de casos (ver tabela abaixo) | [`src/test/java/.../integration`](src/test/java/com/trabappcorp/Adopet/integration) · [`docs/entrega2/testes-integracao`](docs/entrega2/testes-integracao) |
+
+### Testes de integração (Adopet)
+
+Os testes de integração (`*IT.java`) rodam pelo `maven-failsafe-plugin`, na fase
+`verify`, depois dos testes unitários:
+
+```bash
+mvn verify
+```
+
+Também não precisam de MySQL. Cada caso faz requisições HTTP reais à API, publicada
+num servidor Grizzly dentro do próprio teste, e passa por Jersey, `AuthorizeFilter`
+(JWT), os resources, os DAOs e o Hibernate até um banco H2 em memória em modo de
+compatibilidade MySQL. O esquema é gerado pelo Hibernate a partir das entidades. Só o
+banco é substituído: o restante da pilha é o código real da aplicação. A montagem do
+ambiente está em [`AmbienteIntegracao`](src/test/java/com/trabappcorp/Adopet/integration/AmbienteIntegracao.java).
+
+A gravação é conferida por uma conexão JDBC separada, que só enxerga o que foi de fato
+confirmado no banco. Cada caso cadastra e autentica os próprios usuários pela API, de
+modo que os casos não dependem da ordem de execução. Como na suíte unitária, os casos
+que apontam defeito ficam com `@Disabled` referenciando a issue.
+
+| Integrante | Classe sob teste | Classe de teste | Casos de teste |
+| --- | --- | --- | --- |
+| Rafaella Lenzi | `AdotantesResource` | [`AdotantesResourceIT`](src/test/java/com/trabappcorp/Adopet/integration/AdotantesResourceIT.java) | [CSV CTI-AR](docs/entrega2/testes-integracao/casos-teste-CTI-AR.csv) |
