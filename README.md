@@ -161,3 +161,12 @@ que apontam defeito ficam com `@Disabled` referenciando a issue.
 Os casos CTI-AR-09 e CTI-AR-16 também confirmam, na integração, defeitos já abertos na
 Entrega 1 ([Adopet#3](https://github.com/RTV-QS/Adopet/issues/3) e
 [Adopet#4](https://github.com/RTV-QS/Adopet/issues/4)).
+
+**Adopet (análise estática)**
+
+Problemas apontados pelo SonarQube e corrigidos. A análise de cada caso está no relatório.
+
+| Classe | Integrante | Problema | Correção |
+| --- | --- | --- | --- |
+| [`JpaDAO`](src/main/java/DAO/JpaDAO.java) | Rafaella Lenzi | `merge` descartava o retorno de `EntityManager.merge` (defeito latente, sem chamadores atuais) | Método passou a devolver a entidade gerenciada |
+| [`JpaDAO`](src/main/java/DAO/JpaDAO.java) | Rafaella Lenzi | `ex.printStackTrace()` nos blocos `catch` | `java.util.logging.Logger` nos métodos com rollback; `try/catch` redundante removido de `removeById` |
