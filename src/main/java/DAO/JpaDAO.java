@@ -9,13 +9,18 @@ package DAO;
  *
  * @author Mac
  */
-import JPA.EntityManagerSingleton;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import javax.persistence.EntityManager;
-import modelo.*;
+
+import JPA.EntityManagerSingleton;
+import modelo.IEntity;
 
 public abstract class JpaDAO<Entity extends IEntity> {
+
+    private static final Logger LOGGER = Logger.getLogger(JpaDAO.class.getName());
 
     protected final Class<Entity> entity;
     protected EntityManager entityManager;
@@ -47,7 +52,7 @@ public abstract class JpaDAO<Entity extends IEntity> {
             entityManager.persist(entityObj);
             entityManager.getTransaction().commit();
         } catch (Exception ex) {
-            ex.printStackTrace();
+            LOGGER.log(Level.WARNING, "Rollback em JpaDAO.persist de " + this.entity.getSimpleName(), ex);
             entityManager.getTransaction().rollback();
             throw ex;
         }
@@ -59,19 +64,20 @@ public abstract class JpaDAO<Entity extends IEntity> {
             entityManager.refresh(entityObj);
             entityManager.getTransaction().commit();
         } catch (Exception ex) {
-            ex.printStackTrace();
+            LOGGER.log(Level.WARNING, "Rollback em JpaDAO.refresh de " + this.entity.getSimpleName(), ex);
             entityManager.getTransaction().rollback();
             throw ex;
         }
     }
 
-    public void merge(Entity entityObj) {
+    public Entity merge(Entity entityObj) {
         try {
             entityManager.getTransaction().begin();
-            entityManager.merge(entityObj);
+            Entity gerenciada = entityManager.merge(entityObj);
             entityManager.getTransaction().commit();
+            return gerenciada;
         } catch (Exception ex) {
-            ex.printStackTrace();
+            LOGGER.log(Level.WARNING, "Rollback em JpaDAO.merge de " + this.entity.getSimpleName(), ex);
             entityManager.getTransaction().rollback();
             throw ex;
         }
@@ -84,20 +90,15 @@ public abstract class JpaDAO<Entity extends IEntity> {
             entityManager.remove(entityObj);
             entityManager.getTransaction().commit();
         } catch (Exception ex) {
-            ex.printStackTrace();
+            LOGGER.log(Level.WARNING, "Rollback em JpaDAO.remove de " + this.entity.getSimpleName(), ex);
             entityManager.getTransaction().rollback();
             throw ex;
         }
     }
 
     public void removeById(final Long id) {
-        try {
-            Entity entityObj = getById(id);
-            remove(entityObj);
-        } catch (Exception ex) {
-            ex.printStackTrace();
-            throw ex;
-        }
+        Entity entityObj = getById(id);
+        remove(entityObj);
     }
 
 }
