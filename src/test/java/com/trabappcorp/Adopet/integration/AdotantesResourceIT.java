@@ -285,7 +285,7 @@ class AdotantesResourceIT {
     }
 
     @Test
-    @Disabled("Adopet#4: updateFiltro altera o filtro mesmo quando a requisição é rejeitada")
+    @Disabled("Adopet#25: requisição rejeitada deixa alteração pendente no EntityManager compartilhado, gravada pelo commit de outro usuário")
     @DisplayName("CTI-AR-08: requisição rejeitada não altera o filtro visto pela API nem o gravado depois")
     void ctiAr08RequisicaoRejeitadaNaoVaza() throws Exception {
         String login = cadastrar("adotante");
@@ -324,7 +324,7 @@ class AdotantesResourceIT {
                     "o GET seguinte não deveria ver a raça rejeitada");
         } finally {
             // A falha no commit deixa a entidade alterada no EntityManager compartilhado
-            // (ver Adopet#4): descarta para não contaminar os demais casos.
+            // (ver Adopet#25): descarta para não contaminar os demais casos.
             AmbienteIntegracao.entityManager().clear();
         }
     }

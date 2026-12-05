@@ -94,7 +94,34 @@ seguem rastreáveis.
 
 | Item | Artefato | Link |
 | --- | --- | --- |
-| Testes de integração | Classes de teste e planilhas de casos (ver tabela abaixo) | [`src/test/java/.../integration`](src/test/java/com/trabappcorp/Adopet/integration) · [`docs/entrega2/testes-integracao`](docs/entrega2/testes-integracao) |
+| 1. Melhoria dos testes unitários | Classe de teste, planilha de casos e linha de base de cobertura (ver seção abaixo) | [`AdotantesResourceTest`](src/test/java/com/trabappcorp/Adopet/unit/AdotantesResourceTest.java) · [CSV CT-AR](docs/entrega1/testes-unitarios/casos-teste-CT-AR.csv) · [`docs/entrega2/jacoco-linha-de-base`](docs/entrega2/jacoco-linha-de-base) |
+| 2. Testes de integração | Classes de teste e planilhas de casos (ver tabela abaixo) | [`src/test/java/.../integration`](src/test/java/com/trabappcorp/Adopet/integration) · [`docs/entrega2/testes-integracao`](docs/entrega2/testes-integracao) |
+
+### Melhoria dos testes unitários (Adopet)
+
+O `AdotantesResourceTest` passou de 24 para 36 casos (CT-AR-01 a CT-AR-36). Todas as
+dependências ficam isoladas por dublês do Mockito: `HttpServletRequest`, `UsuarioDAO` (via
+`mockStatic`), `Adotante` e `FiltroAdotante`. Os casos verificam *quais* setters foram
+chamados e com que valor, não só o estado final. O Mockito roda em modo estrito
+(`STRICT_STUBS`), então um stub não usado faz o teste falhar. Os testes unitários foram
+movidos para o subpacote [`unit`](src/test/java/com/trabappcorp/Adopet/unit).
+
+Cobertura e mutação são medidas com JaCoCo e PIT, configurados no [`pom.xml`](pom.xml):
+
+```bash
+mvn clean test                                             # testes + JaCoCo → target/site/jacoco
+mvn test-compile org.pitest:pitest-maven:mutationCoverage  # PIT → target/pit-reports
+```
+
+| `AdotantesResource` | Linha de base | Atual | Meta |
+| --- | --- | --- | --- |
+| Cobertura de branches (todas-arestas), JaCoCo | 0% (0/30) | 100% (30/30) | ≥ 80% |
+| Escore de mutação, PIT | — | 94% (31/33) | ≥ 80% |
+
+A linha de base (código original, antes dos testes) está em
+[`docs/entrega2/jacoco-linha-de-base`](docs/entrega2/jacoco-linha-de-base). Os dois
+mutantes sobreviventes removem os `System.out.println(ex)` dos blocos `catch`: só alteram
+a saída de depuração, sem efeito no comportamento especificado.
 
 ### Testes de integração (Adopet)
 
@@ -120,3 +147,17 @@ que apontam defeito ficam com `@Disabled` referenciando a issue.
 | Integrante | Classe sob teste | Classe de teste | Casos de teste |
 | --- | --- | --- | --- |
 | Rafaella Lenzi | `AdotantesResource` | [`AdotantesResourceIT`](src/test/java/com/trabappcorp/Adopet/integration/AdotantesResourceIT.java) | [CSV CTI-AR](docs/entrega2/testes-integracao/casos-teste-CTI-AR.csv) |
+
+### Defeitos encontrados
+
+**Adopet (testes de integração)**
+
+| Issue | Resumo | Caso de teste |
+| --- | --- | --- |
+| [Adopet#23](https://github.com/RTV-QS/Adopet/issues/23) | `AuthorizeFilter` devolve 500 para JWT com assinatura inválida | CTI-AR-13 |
+| [Adopet#24](https://github.com/RTV-QS/Adopet/issues/24) | `updateFiltro` devolve 500 quando um campo de texto excede o tamanho da coluna | CTI-AR-16 |
+| [Adopet#25](https://github.com/RTV-QS/Adopet/issues/25) | Requisição rejeitada deixa alteração pendente no `EntityManager` compartilhado, gravada no banco pelo commit de outro usuário (relacionada: [#4](https://github.com/RTV-QS/Adopet/issues/4)) | CTI-AR-08 |
+
+Os casos CTI-AR-09 e CTI-AR-16 também confirmam, na integração, defeitos já abertos na
+Entrega 1 ([Adopet#3](https://github.com/RTV-QS/Adopet/issues/3) e
+[Adopet#4](https://github.com/RTV-QS/Adopet/issues/4)).
