@@ -1,4 +1,6 @@
-package com.trabappcorp.Adopet;
+package com.trabappcorp.Adopet.unit;
+
+import com.trabappcorp.Adopet.AuthenticationResource;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
