@@ -52,8 +52,8 @@ public abstract class JpaDAO<Entity extends IEntity> {
             entityManager.persist(entityObj);
             entityManager.getTransaction().commit();
         } catch (Exception ex) {
-            entityManager.getTransaction().rollback();
             LOGGER.log(Level.WARNING, "Rollback em JpaDAO.persist de " + this.entity.getSimpleName(), ex);
+            entityManager.getTransaction().rollback();
             throw ex;
         }
     }
@@ -64,8 +64,8 @@ public abstract class JpaDAO<Entity extends IEntity> {
             entityManager.refresh(entityObj);
             entityManager.getTransaction().commit();
         } catch (Exception ex) {
-            entityManager.getTransaction().rollback();
             LOGGER.log(Level.WARNING, "Rollback em JpaDAO.refresh de " + this.entity.getSimpleName(), ex);
+            entityManager.getTransaction().rollback();
             throw ex;
         }
     }
@@ -77,8 +77,8 @@ public abstract class JpaDAO<Entity extends IEntity> {
             entityManager.getTransaction().commit();
             return gerenciada;
         } catch (Exception ex) {
-            entityManager.getTransaction().rollback();
             LOGGER.log(Level.WARNING, "Rollback em JpaDAO.merge de " + this.entity.getSimpleName(), ex);
+            entityManager.getTransaction().rollback();
             throw ex;
         }
     }
@@ -90,8 +90,8 @@ public abstract class JpaDAO<Entity extends IEntity> {
             entityManager.remove(entityObj);
             entityManager.getTransaction().commit();
         } catch (Exception ex) {
-            entityManager.getTransaction().rollback();
             LOGGER.log(Level.WARNING, "Rollback em JpaDAO.remove de " + this.entity.getSimpleName(), ex);
+            entityManager.getTransaction().rollback();
             throw ex;
         }
     }
