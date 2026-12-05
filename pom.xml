@@ -64,10 +64,6 @@
                         <goals>
                             <goal>report</goal>
                         </goals>
-                        <configuration>
-                            <!-- não sobrescreve a linha de base versionada em target/site/jacoco -->
-                            <outputDirectory>${project.reporting.outputDirectory}/jacoco-atual</outputDirectory>
-                        </configuration>
                     </execution>
                 </executions>
             </plugin>
