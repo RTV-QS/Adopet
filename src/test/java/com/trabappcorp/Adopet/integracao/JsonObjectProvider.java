@@ -1,4 +1,4 @@
-package com.trabappcorp.Adopet;
+package com.trabappcorp.Adopet.integracao;
 
 import java.io.InputStream;
 import java.io.OutputStream;

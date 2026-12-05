@@ -1,8 +1,8 @@
-package com.trabappcorp.Adopet;
+package com.trabappcorp.Adopet.integracao;
 
-import static com.trabappcorp.Adopet.AmbienteIntegracao.corpo;
-import static com.trabappcorp.Adopet.AmbienteIntegracao.get;
-import static com.trabappcorp.Adopet.AmbienteIntegracao.postForm;
+import static com.trabappcorp.Adopet.integracao.AmbienteIntegracao.corpo;
+import static com.trabappcorp.Adopet.integracao.AmbienteIntegracao.get;
+import static com.trabappcorp.Adopet.integracao.AmbienteIntegracao.postForm;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
