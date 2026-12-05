@@ -96,6 +96,9 @@ seguem rastreáveis.
 | --- | --- | --- |
 | 1. Melhoria dos testes unitários | Classe de teste, planilha de casos e linha de base de cobertura (ver seção abaixo) | [`AdotantesResourceTest`](src/test/java/com/trabappcorp/Adopet/unit/AdotantesResourceTest.java) · [CSV CT-AR](docs/entrega1/testes-unitarios/casos-teste-CT-AR.csv) · [`docs/entrega2/jacoco-linha-de-base`](docs/entrega2/jacoco-linha-de-base) |
 | 2. Testes de integração | Classes de teste e planilhas de casos (ver tabela abaixo) | [`src/test/java/.../integration`](src/test/java/com/trabappcorp/Adopet/integration) · [`docs/entrega2/testes-integracao`](docs/entrega2/testes-integracao) |
+| 4. Testes de sistema | Testes E2E com Selenium no carrinho da Lanchonete, com um requisito não funcional de segurança (ver seção abaixo) | [`CarrinhoE2E`](https://github.com/RTV-QS/Lanchonete/blob/master/src/test/java/e2e/CarrinhoE2E.java) · [screenshots](https://github.com/RTV-QS/Lanchonete/tree/master/docs/entrega2/e2e) · [PR Lanchonete#19](https://github.com/RTV-QS/Lanchonete/pull/19) |
+| 5. Técnicas funcional, estrutural e baseada em defeitos | Cobertura de branches (JaCoCo) e escore de mutação (PIT) por classe (ver "Melhoria dos testes unitários") | [`pom.xml`](pom.xml) · [`docs/entrega2/jacoco-linha-de-base`](docs/entrega2/jacoco-linha-de-base) |
+| 6. Inspeção do código-fonte | Análise do SonarQube e correções por integrante, com prints antes e depois (ver seção abaixo) | [SonarQube Cloud](https://sonarcloud.io/project/overview?id=RTV-QS_Adopet) · [`docs/entrega2/sonar`](docs/entrega2/sonar) |
 
 ### Melhoria dos testes unitários (Adopet)
 
@@ -148,6 +151,37 @@ que apontam defeito ficam com `@Disabled` referenciando a issue.
 | --- | --- | --- | --- |
 | Rafaella Lenzi | `AdotantesResource` | [`AdotantesResourceIT`](src/test/java/com/trabappcorp/Adopet/integration/AdotantesResourceIT.java) | [CSV CTI-AR](docs/entrega2/testes-integracao/casos-teste-CTI-AR.csv) |
 
+### Testes de sistema (Lanchonete)
+
+Os testes de sistema rodam na Lanchonete, que tem interface web (o Adopet é só API). A
+classe [`CarrinhoE2E`](https://github.com/RTV-QS/Lanchonete/blob/master/src/test/java/e2e/CarrinhoE2E.java) usa Selenium
+com Chrome headless e percorre o fluxo como um cliente: menu, login, carrinho, pagamento e
+finalização. Quando o resultado só existe no banco, ele é conferido por JDBC.
+
+A suíte cobre os casos de maior risco da planilha CT-CR, em vez de todos: E2E é o tipo de
+teste mais lento e mais frágil, então vale onde só ele enxerga o problema. Os casos que só
+manipulam a interface do carrinho continuam manuais.
+
+| Caso | O que verifica | Resultado |
+| --- | --- | --- |
+| CT-CR-01 | Acesso ao carrinho sem login redireciona para o login | Passa |
+| CT-CR-07 | Pedido com um item, do menu até o banco | Passa |
+| CT-CR-08 | Pedido com quantidade 3 | `@Disabled`: [Lanchonete#1](https://github.com/RTV-QS/Lanchonete/issues/1) |
+| CT-CR-19 | **Segurança (requisito não funcional):** cliente logado não registra pedido em nome de outro cliente | `@Disabled`: [Lanchonete#20](https://github.com/RTV-QS/Lanchonete/issues/20) |
+
+Cada caso cria os próprios dados (cliente e lanche com nomes únicos) por JDBC, em vez de
+pelo painel do admin, para ser independente e repetível. Os testes ficam no profile
+`e2e` porque precisam da aplicação no ar. No Codespaces, com `docker-compose up --build -d`
+e o Chrome instalado:
+
+```bash
+mvn verify -Pe2e
+```
+
+| Integrante | Funcionalidade | Classe de teste | Casos de teste |
+| --- | --- | --- | --- |
+| Rafaella Lenzi | Carrinho e finalização do pedido | [`CarrinhoE2E`](https://github.com/RTV-QS/Lanchonete/blob/master/src/test/java/e2e/CarrinhoE2E.java) | [CSV CT-CR](https://github.com/RTV-QS/Lanchonete/blob/master/docs/entrega1/testes-manuais/Carrinho/casos-teste-CT-CR.csv) · [screenshots](https://github.com/RTV-QS/Lanchonete/tree/master/docs/entrega2/e2e) |
+
 ### Defeitos encontrados
 
 **Adopet (testes de integração)**
@@ -162,11 +196,20 @@ Os casos CTI-AR-09 e CTI-AR-16 também confirmam, na integração, defeitos já 
 Entrega 1 ([Adopet#3](https://github.com/RTV-QS/Adopet/issues/3) e
 [Adopet#4](https://github.com/RTV-QS/Adopet/issues/4)).
 
+**Lanchonete (testes de sistema)**
+
+| Issue | Resumo | Caso de teste |
+| --- | --- | --- |
+| [Lanchonete#20](https://github.com/RTV-QS/Lanchonete/issues/20) | Pedido é registrado em nome do cliente informado na requisição, não do cliente logado | CT-CR-19 |
+
+O CT-CR-08 confirma, no teste de sistema, um defeito já aberto na Entrega 1
+([Lanchonete#1](https://github.com/RTV-QS/Lanchonete/issues/1)).
+
 ### Inspeção (SonarQube)
 
 A inspeção usa o [SonarQube Cloud](https://sonarcloud.io/project/overview?id=RTV-QS_Adopet) com o perfil
 padrão (Sonar way). A análise "antes" é da `main`, com o código original, e a "depois" é da
-branch de cada correção. Cada integrante corrige os problemas de pelo menos uma classe.
+`main` depois do merge de cada correção. Cada integrante corrige os problemas de pelo menos uma classe.
 
 | Classe | Integrante | Problemas | Correções | Prints | PR |
 | --- | --- | --- | --- | --- | --- |
