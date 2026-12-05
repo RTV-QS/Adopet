@@ -1,4 +1,6 @@
-package com.trabappcorp.Adopet;
+package com.trabappcorp.Adopet.unidade;
+
+import com.trabappcorp.Adopet.AdotantesResource;
 
 import javax.json.JsonObject;
 import javax.persistence.PersistenceException;

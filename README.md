@@ -16,7 +16,7 @@ Usamos dois sistemas, que se complementam: o Adopet tem as classes de maior comp
 | Item | Artefato | Link |
 | --- | --- | --- |
 | 1. Escopo dos sistemas | Plano de Teste, seção 1.1 | [Plano de Teste](https://docs.google.com/document/d/140v4290iqe8Y4YQBjYshYHFi0e81EmsRfP9LbHvgTYg/edit) |
-| 2. Testes unitários | Classes de teste e planilhas de casos (ver tabela abaixo) | [`src/test/java`](src/test/java/com/trabappcorp/Adopet) · [`docs/entrega1/testes-unitarios`](docs/entrega1/testes-unitarios) |
+| 2. Testes unitários | Classes de teste e planilhas de casos (ver tabela abaixo) | [`src/test/java`](src/test/java/com/trabappcorp/Adopet/unidade) · [`docs/entrega1/testes-unitarios`](docs/entrega1/testes-unitarios) |
 | 3. Plano de Teste (IEEE 829) | Documento no Google Docs | [Plano de Teste](https://docs.google.com/document/d/140v4290iqe8Y4YQBjYshYHFi0e81EmsRfP9LbHvgTYg/edit) |
 | 4. Testes manuais | Casos e execução, por funcionalidade (ver tabela abaixo) | [`docs/entrega1/testes-manuais`](https://github.com/RTV-QS/Lanchonete/tree/master/docs/entrega1/testes-manuais) |
 | 5. Issues | GitHub Issues dos dois forks | [Adopet](https://github.com/RTV-QS/Adopet/issues) · [Lanchonete](https://github.com/RTV-QS/Lanchonete/issues) |
@@ -38,9 +38,9 @@ seguem rastreáveis.
 
 | Integrante | Classe sob teste | Classe de teste | Casos de teste |
 | --- | --- | --- | --- |
-| Leonardo Vaz | `AuthenticationResource` | [`AuthenticationResourceTest`](src/test/java/com/trabappcorp/Adopet/AuthenticationResourceTest.java) | [Planilha CT-AU](https://docs.google.com/spreadsheets/d/1GhxLh4pKMCooLMxSzE9t9OwpoMXqXKp_mi8opR8Rtg4/edit?usp=sharing) · [CSV](docs/entrega1/testes-unitarios/casos-teste-CT-AU.csv) |
-| Rafaella Lenzi | `AdotantesResource` | [`AdotantesResourceTest`](src/test/java/com/trabappcorp/Adopet/AdotantesResourceTest.java) | [Planilha CT-AR](https://docs.google.com/spreadsheets/d/1APhWzYmzxmuvqNNjlrEM5k-AwzITs-DdwDaY5x-xIso/edit?usp=sharing) · [CSV](docs/entrega1/testes-unitarios/casos-teste-CT-AR.csv) |
-| Thiago Moutinho | `PetDAO` | [`PetDAOTest`](src/test/java/com/trabappcorp/Adopet/PetDAOTest.java) | [Planilha CT-PD](https://docs.google.com/spreadsheets/d/1GkhHNag2HELng9fmL7-IeLcRrW7HCyH6v-2yqn9nmfE/edit?gid=653849097#gid=653849097) · [CSV](docs/entrega1/testes-unitarios/casos-teste-CT-PD.csv) |
+| Leonardo Vaz | `AuthenticationResource` | [`AuthenticationResourceTest`](src/test/java/com/trabappcorp/Adopet/unidade/AuthenticationResourceTest.java) | [Planilha CT-AU](https://docs.google.com/spreadsheets/d/1GhxLh4pKMCooLMxSzE9t9OwpoMXqXKp_mi8opR8Rtg4/edit?usp=sharing) · [CSV](docs/entrega1/testes-unitarios/casos-teste-CT-AU.csv) |
+| Rafaella Lenzi | `AdotantesResource` | [`AdotantesResourceTest`](src/test/java/com/trabappcorp/Adopet/unidade/AdotantesResourceTest.java) | [Planilha CT-AR](https://docs.google.com/spreadsheets/d/1APhWzYmzxmuvqNNjlrEM5k-AwzITs-DdwDaY5x-xIso/edit?usp=sharing) · [CSV](docs/entrega1/testes-unitarios/casos-teste-CT-AR.csv) |
+| Thiago Moutinho | `PetDAO` | [`PetDAOTest`](src/test/java/com/trabappcorp/Adopet/unidade/PetDAOTest.java) | [Planilha CT-PD](https://docs.google.com/spreadsheets/d/1GkhHNag2HELng9fmL7-IeLcRrW7HCyH6v-2yqn9nmfE/edit?gid=653849097#gid=653849097) · [CSV](docs/entrega1/testes-unitarios/casos-teste-CT-PD.csv) |
  
 ### Testes manuais (Lanchonete)
  

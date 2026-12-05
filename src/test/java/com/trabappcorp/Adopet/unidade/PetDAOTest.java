@@ -1,4 +1,6 @@
-package DAO;
+package com.trabappcorp.Adopet.unidade;
+
+import DAO.PetDAO;
 
 import JPA.EntityManagerSingleton;
 import java.lang.reflect.Constructor;
