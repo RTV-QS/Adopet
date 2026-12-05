@@ -168,6 +168,6 @@ A inspeção usa o [SonarQube Cloud](https://sonarcloud.io/project/overview?id=R
 padrão (Sonar way). A análise "antes" é da `main`, com o código original, e a "depois" é da
 branch de cada correção. Cada integrante corrige os problemas de pelo menos uma classe.
 
-| Classe | Integrante | Problemas | Correções | Prints |
-| --- | --- | --- | --- | --- |
-| [`JpaDAO`](src/main/java/DAO/JpaDAO.java) | Rafaella Lenzi | `merge` descartava o retorno de `EntityManager.merge` (defeito latente, sem chamadores atuais); `ex.printStackTrace()` nos blocos `catch` | `merge` passou a devolver a entidade gerenciada; `java.util.logging.Logger` nos métodos com rollback; `try/catch` redundante removido de `removeById` | [antes](docs/entrega2/sonar/jpadao-antes.png) · [depois](docs/entrega2/sonar/jpadao-depois.png) |
+| Classe | Integrante | Problemas | Correções | Prints | PR |
+| --- | --- | --- | --- | --- | --- |
+| [`JpaDAO`](src/main/java/DAO/JpaDAO.java) | Rafaella Lenzi | `merge` descartava o retorno de `EntityManager.merge` (defeito latente, sem chamadores atuais); `ex.printStackTrace()` nos blocos `catch` | `merge` passou a devolver a entidade gerenciada; `java.util.logging.Logger` nos métodos com rollback; `try/catch` redundante removido de `removeById` | [antes](docs/entrega2/sonar/jpadao-antes.png) · [depois](docs/entrega2/sonar/jpadao-depois.png) | [#26](https://github.com/RTV-QS/Adopet/pull/26) |
