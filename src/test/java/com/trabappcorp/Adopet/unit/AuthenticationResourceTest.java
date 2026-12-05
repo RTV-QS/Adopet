@@ -1,4 +1,4 @@
-package com.trabappcorp.Adopet.unidade;
+package com.trabappcorp.Adopet.unit;
 
 import com.trabappcorp.Adopet.AuthenticationResource;
 
