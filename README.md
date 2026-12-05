@@ -162,11 +162,12 @@ Os casos CTI-AR-09 e CTI-AR-16 também confirmam, na integração, defeitos já 
 Entrega 1 ([Adopet#3](https://github.com/RTV-QS/Adopet/issues/3) e
 [Adopet#4](https://github.com/RTV-QS/Adopet/issues/4)).
 
-**Adopet (análise estática)**
+### Inspeção (SonarQube)
 
-Problemas apontados pelo SonarQube e corrigidos. A análise de cada caso está no relatório.
+A inspeção usa o [SonarQube Cloud](https://sonarcloud.io/project/overview?id=RTV-QS_Adopet) com o perfil
+padrão (Sonar way). A análise "antes" é da `main`, com o código original, e a "depois" é da
+branch de cada correção. Cada integrante corrige os problemas de pelo menos uma classe.
 
-| Classe | Integrante | Problema | Correção |
-| --- | --- | --- | --- |
-| [`JpaDAO`](src/main/java/DAO/JpaDAO.java) | Rafaella Lenzi | `merge` descartava o retorno de `EntityManager.merge` (defeito latente, sem chamadores atuais) | Método passou a devolver a entidade gerenciada |
-| [`JpaDAO`](src/main/java/DAO/JpaDAO.java) | Rafaella Lenzi | `ex.printStackTrace()` nos blocos `catch` | `java.util.logging.Logger` nos métodos com rollback; `try/catch` redundante removido de `removeById` |
+| Classe | Integrante | Problemas | Correções | Prints |
+| --- | --- | --- | --- | --- |
+| [`JpaDAO`](src/main/java/DAO/JpaDAO.java) | Rafaella Lenzi | `merge` descartava o retorno de `EntityManager.merge` (defeito latente, sem chamadores atuais); `ex.printStackTrace()` nos blocos `catch` | `merge` passou a devolver a entidade gerenciada; `java.util.logging.Logger` nos métodos com rollback; `try/catch` redundante removido de `removeById` | [antes](docs/entrega2/sonar/jpadao-antes.png) · [depois](docs/entrega2/sonar/jpadao-depois.png) |
