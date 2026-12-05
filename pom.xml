@@ -35,34 +35,48 @@
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
                 <version>0.8.12</version>
+                <configuration>
+                    <!-- só os pacotes do projeto: evita instrumentar classes do JDK
+                         e as geradas pelo Mockito, que o JaCoCo 0.8.12 não lê no JDK 27 -->
+                    <includes>
+                        <include>com/trabappcorp/**</include>
+                        <include>DAO/**</include>
+                        <include>filters/**</include>
+                        <include>HttpErrors/**</include>
+                        <include>JPA/**</include>
+                        <include>modelo/**</include>
+                        <include>Utils/**</include>
+                    </includes>
+                    <excludes>
+                        <exclude>**/*$MockitoMock$*</exclude>
+                    </excludes>
+                </configuration>
                 <executions>
+                    <!-- testes unitários (surefire): target/jacoco.exec -> target/site/jacoco -->
                     <execution>
                         <id>prepare-agent</id>
                         <goals>
                             <goal>prepare-agent</goal>
                         </goals>
-                        <configuration>
-                            <!-- só os pacotes do projeto: evita instrumentar classes do JDK
-                                 e as geradas pelo Mockito, que o JaCoCo 0.8.12 não lê no JDK 27 -->
-                            <includes>
-                                <include>com/trabappcorp/**</include>
-                                <include>DAO/**</include>
-                                <include>filters/**</include>
-                                <include>HttpErrors/**</include>
-                                <include>JPA/**</include>
-                                <include>modelo/**</include>
-                                <include>Utils/**</include>
-                            </includes>
-                            <excludes>
-                                <exclude>**/*$MockitoMock$*</exclude>
-                            </excludes>
-                        </configuration>
                     </execution>
                     <execution>
                         <id>report</id>
                         <phase>test</phase>
                         <goals>
                             <goal>report</goal>
+                        </goals>
+                    </execution>
+                    <!-- testes de integração (failsafe): target/jacoco-it.exec -> target/site/jacoco-it -->
+                    <execution>
+                        <id>prepare-agent-integration</id>
+                        <goals>
+                            <goal>prepare-agent-integration</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report-integration</id>
+                        <goals>
+                            <goal>report-integration</goal>
                         </goals>
                     </execution>
                 </executions>
@@ -111,7 +125,8 @@
                 <configuration>
                     <!-- Hibernate 4 (Javassist) gera proxies via ClassLoader.defineClass, fechado a partir do JDK 17 -->
                     <!-- logging-it.properties: log dos ITs só com avisos e erros -->
-                    <argLine>--add-opens java.base/java.lang=ALL-UNNAMED -Djava.util.logging.config.file=${project.basedir}/src/test/resources/logging-it.properties</argLine>
+                    <!-- @{argLine} recebe o agente do JaCoCo (prepare-agent-integration) -->
+                    <argLine>@{argLine} --add-opens java.base/java.lang=ALL-UNNAMED -Djava.util.logging.config.file=${project.basedir}/src/test/resources/logging-it.properties</argLine>
                     <!-- servlet-api 2.5 (provided) sombrearia a API 3.1 exigida pelo Grizzly -->
                     <classpathDependencyExcludes>
                         <classpathDependencyExclude>javax.servlet:servlet-api</classpathDependencyExclude>

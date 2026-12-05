@@ -31,7 +31,7 @@ import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
 
 /**
- * Casos de teste de integração de AdotantesResource (CTI-AR-01 a CTI-AR-14).
+ * Casos de teste de integração de AdotantesResource (CTI-AR-01 a CTI-AR-16).
  *
  * Diferente da suíte unitária (CT-AR), aqui nada é dublê: cada caso faz
  * requisições HTTP reais contra a API publicada em Grizzly, passando por
@@ -219,6 +219,28 @@ class AdotantesResourceIT {
     }
 
     @Test
+    @DisplayName("CTI-AR-15: o valor \"null\" limpa especie, porte, gastoMensalMenor e pesoMenor no banco")
+    void ctiAr15SentinelaNullLimpaDemaisCampos() throws Exception {
+        String login = cadastrar("adotante");
+        String token = login(login);
+        atualizar(token, new Form()
+                .param("especie", "Cachorro").param("porte", "Pequeno")
+                .param("gastoMensalMenor", "300").param("pesoMenor", "12.25")).close();
+
+        Response resposta = atualizar(token, new Form()
+                .param("especie", "null").param("porte", "null")
+                .param("gastoMensalMenor", "null").param("pesoMenor", "null"));
+
+        assertEquals(200, resposta.getStatus());
+        Map<String, Object> banco = filtroNoBanco(login);
+        JsonObject api = filtroViaApi(token);
+        for (String campo : new String[]{"especie", "porte", "gastoMensalMenor", "pesoMenor"}) {
+            assertEquals(null, banco.get(campo.toLowerCase()), campo + " no banco");
+            assertEquals(JsonValue.NULL, api.get(campo), campo + " no GET");
+        }
+    }
+
+    @Test
     @DisplayName("CTI-AR-05: filtro gravado sobrevive ao descarte do cache do EntityManager")
     void ctiAr05FiltroRelidoDoBanco() {
         String token = adotanteAutenticado();
@@ -285,6 +307,29 @@ class AdotantesResourceIT {
     }
 
     @Test
+    @Disabled("Adopet#24: updateFiltro devolve 500 quando o texto excede a coluna do banco")
+    @DisplayName("CTI-AR-16: texto maior que a coluna do banco é rejeitado com 400 e não é gravado")
+    void ctiAr16TextoMaiorQueAColunaRejeitado() throws Exception {
+        String login = cadastrar("adotante");
+        String token = login(login);
+        String racaLonga = new String(new char[256]).replace('\0', 'a');
+
+        try {
+            Response resposta = atualizar(token, new Form().param("raca", racaLonga));
+
+            assertEquals(400, resposta.getStatus(),
+                    "entrada inválida deveria ser rejeitada como erro do cliente, não como erro interno");
+            assertEquals(null, filtroNoBanco(login).get("raca"));
+            assertEquals(JsonValue.NULL, filtroViaApi(token).get("raca"),
+                    "o GET seguinte não deveria ver a raça rejeitada");
+        } finally {
+            // A falha no commit deixa a entidade alterada no EntityManager compartilhado
+            // (ver Adopet#4): descarta para não contaminar os demais casos.
+            AmbienteIntegracao.entityManager().clear();
+        }
+    }
+
+    @Test
     @Disabled("Adopet#3: updateFiltro aceita NaN como valor numérico")
     @DisplayName("CTI-AR-09: NaN é rejeitado com 400 e não chega ao banco")
     void ctiAr09NaNRejeitado() throws Exception {
@@ -331,7 +376,7 @@ class AdotantesResourceIT {
     }
 
     @Test
-    @Disabled("Defeito novo (issue a abrir): AuthorizeFilter devolve 500 para JWT com assinatura inválida")
+    @Disabled("Adopet#23: AuthorizeFilter devolve 500 para JWT com assinatura inválida")
     @DisplayName("CTI-AR-13: token assinado com outra chave devolve 401")
     void ctiAr13TokenComAssinaturaInvalida() {
         String outraChave = "uma-chave-qualquer-com-mais-de-trinta-e-dois-bytes-de-tamanho!!";
