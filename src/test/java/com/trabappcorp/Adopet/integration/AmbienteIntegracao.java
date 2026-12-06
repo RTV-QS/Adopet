@@ -9,6 +9,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.UUID;
 
 import javax.json.JsonObject;
 import javax.persistence.EntityManager;
@@ -27,6 +28,7 @@ import org.glassfish.jersey.grizzly2.servlet.GrizzlyWebContainerFactory;
 import org.glassfish.jersey.servlet.ServletContainer;
 
 import JPA.EntityManagerSingleton;
+import Utils.ChaveJwt;
 
 /**
  * Ambiente dos testes de integração: banco H2 em memória, EntityManager real
@@ -48,6 +50,20 @@ import JPA.EntityManagerSingleton;
 final class AmbienteIntegracao {
 
     static final String JDBC_URL = "jdbc:h2:mem:adopet;MODE=MySQL;DB_CLOSE_DELAY=-1";
+
+    /**
+     * Segredo do JWT desta execução. Desde que o literal saiu do código de
+     * produção, a chave vem de configuração ({@link Utils.ChaveJwt}); aqui ela é
+     * definida antes de qualquer acesso, no inicializador estático, para que o
+     * servidor e os casos que forjam token usem o mesmo segredo. É sorteado a
+     * cada JVM, de modo que nenhum valor fixo volte a ficar gravado no
+     * repositório.
+     */
+    private static final String SEGREDO_JWT = "adopet-integracao-" + UUID.randomUUID();
+
+    static {
+        System.setProperty(ChaveJwt.PROPRIEDADE, SEGREDO_JWT);
+    }
 
     private static EntityManagerFactory factory;
     private static HttpServer servidor;
@@ -101,6 +117,11 @@ final class AmbienteIntegracao {
         try (ServerSocket socket = new ServerSocket(0)) {
             return socket.getLocalPort();
         }
+    }
+
+    /** Segredo com que a API desta execução assina e valida os tokens. */
+    static String segredoJwt() {
+        return SEGREDO_JWT;
     }
 
     static WebTarget api() {

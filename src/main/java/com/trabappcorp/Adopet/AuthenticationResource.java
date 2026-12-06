@@ -6,13 +6,12 @@ import DAO.InstituicaoDAO;
 import DAO.UsuarioDAO;
 import HttpErrors.BadRequest;
 import HttpErrors.HttpError;
+import Utils.ChaveJwt;
 import Utils.JSONBuilder;
 import Utils.ValidationWrapper;
 import filters.Authorize;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
-import io.jsonwebtoken.security.Keys;
-import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -40,9 +39,7 @@ import modelo.Usuario;
 @Path("/auth")
 public class AuthenticationResource {
 
-    private final SecretKey CHAVE = Keys.hmacShaKeyFor(
-            "7f-j&CKk=coNzZc0y7_4obMP?#TfcYq%fcD0mDpenW2nc!lfGoZ|d?f&RNbDHUX6"
-                    .getBytes(StandardCharsets.UTF_8));
+    private final SecretKey CHAVE = ChaveJwt.get();
 
     private @Context
     HttpServletRequest servletRequest;

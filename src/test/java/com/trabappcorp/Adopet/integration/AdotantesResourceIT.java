@@ -57,8 +57,8 @@ class AdotantesResourceIT {
 
     private static final String FILTRO = "adotantes/filtro";
     private static final String SENHA = "senha123";
-    private static final String CHAVE_DA_API =
-            "7f-j&CKk=coNzZc0y7_4obMP?#TfcYq%fcD0mDpenW2nc!lfGoZ|d?f&RNbDHUX6";
+    /** Mesmo segredo que a API desta execução usa; ver AmbienteIntegracao. */
+    private static final String CHAVE_DA_API = AmbienteIntegracao.segredoJwt();
     private static final AtomicInteger SEQUENCIA = new AtomicInteger();
 
     @BeforeAll
