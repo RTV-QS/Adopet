@@ -132,7 +132,7 @@ Os testes de integração (`*IT.java`) rodam pelo `maven-failsafe-plugin`, na fa
 `verify`, depois dos testes unitários:
 
 ```bash
-mvn verify
+mvn verify   # unitários + integração; cobertura dos ITs em target/site/jacoco-it
 ```
 
 Também não precisam de MySQL. Cada caso faz requisições HTTP reais à API, publicada
@@ -145,7 +145,9 @@ ambiente está em [`AmbienteIntegracao`](src/test/java/com/trabappcorp/Adopet/in
 A gravação é conferida por uma conexão JDBC separada, que só enxerga o que foi de fato
 confirmado no banco. Cada caso cadastra e autentica os próprios usuários pela API, de
 modo que os casos não dependem da ordem de execução. Como na suíte unitária, os casos
-que apontam defeito ficam com `@Disabled` referenciando a issue.
+que apontam defeito ficam com `@Disabled` referenciando a issue. A cobertura dos testes 
+de integração sai num relatório separado, em target/site/jacoco-it. Na AdotantesResource,
+eles alcançam 96% dos branches (29/30) e 86% das linhas (68/79).
 
 | Integrante | Classe sob teste | Classe de teste | Casos de teste |
 | --- | --- | --- | --- |
