@@ -12,7 +12,7 @@ import javax.crypto.SecretKey;
  * O segredo era um literal repetido em AuthenticationResource e em
  * AuthorizeFilter. Qualquer pessoa com acesso ao repositório podia assinar um
  * token válido, e trocá-lo exigia alterar o código. O SonarQube marcava as duas
- * ocorrências como BLOCKER (java:S6418, "hard-coded secret").
+ * ocorrências como BLOCKER (java:S6437, "Credentials should not be hard-coded").
  *
  * Agora o segredo vem de fora, nesta ordem:
  *

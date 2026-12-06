@@ -94,9 +94,9 @@ seguem rastreáveis.
 
 | Item | Artefato | Link |
 | --- | --- | --- |
-| 1. Melhoria dos testes unitários | Classe de teste, planilha de casos e linha de base de cobertura (ver seção abaixo) | [`AdotantesResourceTest`](src/test/java/com/trabappcorp/Adopet/unit/AdotantesResourceTest.java) · [CSV CT-AR](docs/entrega1/testes-unitarios/casos-teste-CT-AR.csv) · [`docs/entrega2/jacoco-linha-de-base`](docs/entrega2/jacoco-linha-de-base) |
+| 1. Melhoria dos testes unitários | Classes de teste, planilhas de casos e linha de base de cobertura (ver seção abaixo) | [`AdotantesResourceTest`](src/test/java/com/trabappcorp/Adopet/unit/AdotantesResourceTest.java) · [CSV CT-AR](docs/entrega1/testes-unitarios/casos-teste-CT-AR.csv) · [`AuthenticationResourceTest`](src/test/java/com/trabappcorp/Adopet/unit/AuthenticationResourceTest.java) · [CSV CT-AU](docs/entrega1/testes-unitarios/casos-teste-CT-AU.csv) · [`docs/entrega2/jacoco-linha-de-base`](docs/entrega2/jacoco-linha-de-base) |
 | 2. Testes de integração | Classes de teste e planilhas de casos (ver tabela abaixo) | [`src/test/java/.../integration`](src/test/java/com/trabappcorp/Adopet/integration) · [`docs/entrega2/testes-integracao`](docs/entrega2/testes-integracao) |
-| 4. Testes de sistema | Testes E2E com Selenium no carrinho da Lanchonete, com um requisito não funcional de segurança (ver seção abaixo) | [`CarrinhoE2E`](https://github.com/RTV-QS/Lanchonete/blob/master/src/test/java/e2e/CarrinhoE2E.java) · [screenshots](https://github.com/RTV-QS/Lanchonete/tree/master/docs/entrega2/e2e) · [PR Lanchonete#19](https://github.com/RTV-QS/Lanchonete/pull/19) |
+| 4. Testes de sistema | Testes E2E com Selenium na Lanchonete, com requisitos não funcionais de segurança (ver seção abaixo) | [`CarrinhoE2E`](https://github.com/RTV-QS/Lanchonete/blob/master/src/test/java/e2e/CarrinhoE2E.java) · [`CadastroLoginE2E`](https://github.com/RTV-QS/Lanchonete/blob/master/src/test/java/e2e/CadastroLoginE2E.java) · [screenshots](https://github.com/RTV-QS/Lanchonete/tree/master/docs/entrega2/e2e) · [PR Lanchonete#19](https://github.com/RTV-QS/Lanchonete/pull/19) |
 | 5. Técnicas funcional, estrutural e baseada em defeitos | Cobertura de branches (JaCoCo) e escore de mutação (PIT) por classe (ver "Melhoria dos testes unitários") | [`pom.xml`](pom.xml) · [`docs/entrega2/jacoco-linha-de-base`](docs/entrega2/jacoco-linha-de-base) |
 | 6. Inspeção do código-fonte | Análise do SonarQube e correções por integrante, com prints antes e depois (ver seção abaixo) | [SonarQube Cloud](https://sonarcloud.io/project/overview?id=RTV-QS_Adopet) · [`docs/entrega2/sonar`](docs/entrega2/sonar) |
 
@@ -125,6 +125,29 @@ A linha de base (código original, antes dos testes) está em
 [`docs/entrega2/jacoco-linha-de-base`](docs/entrega2/jacoco-linha-de-base). Os dois
 mutantes sobreviventes removem os `System.out.println(ex)` dos blocos `catch`: só alteram
 a saída de depuração, sem efeito no comportamento especificado.
+
+O `AuthenticationResourceTest` passou de 48 para 50 casos (CT-AU-01 a CT-AU-50). Os dois
+casos novos fecham as arestas que a medição com JaCoCo apontou como não exercitadas no
+`register`: o CT-AU-49 cadastra um adotante válido e confere a instância persistida, e o
+CT-AU-50 cobre a instituição sem capacidade. A inspeção do SonarQube (item 6) acrescentou
+a classe de produção [`ChaveJwt`](src/main/java/Utils/ChaveJwt.java), com cinco casos
+próprios em [`ChaveJwtTest`](src/test/java/com/trabappcorp/Adopet/unit/ChaveJwtTest.java)
+(CT-CJ-01 a CT-CJ-05).
+
+| `AuthenticationResource` | Linha de base | Atual | Meta |
+| --- | --- | --- | --- |
+| Cobertura de branches (todas-arestas), JaCoCo | 0% (0/42) | 98% (41/42) | ≥ 80% |
+| Escore de mutação, PIT | — | 93% (28/30) | ≥ 80% |
+
+A `ChaveJwt` fica em 90% das arestas (9/10) e 100% de escore de mutação (9/9).
+
+A aresta que falta no `AuthenticationResource` é inalcançável: é o lado falso do
+`else if (perfil.equals("adotante"))`, e a condição externa só deixa passar `doador` ou
+`adotante`, caso que o ramo anterior já tratou. As quatro linhas sem cobertura são o
+`catch (Exception)` do `authenticate`, exercitado só pelo CT-AU-10, que está `@Disabled`
+pelo defeito [Adopet#13](https://github.com/RTV-QS/Adopet/issues/13): com ele habilitado,
+a cobertura de linhas vai a 100% (99/99). Dos dois mutantes sobreviventes, um é esse mesmo
+trecho sem cobertura, e o outro remove um `System.out.println(ex)` de bloco `catch`.
 
 ### Testes de integração (Adopet)
 
@@ -180,9 +203,27 @@ e o Chrome instalado:
 mvn verify -Pe2e
 ```
 
+A classe [`CadastroLoginE2E`](https://github.com/RTV-QS/Lanchonete/blob/master/src/test/java/e2e/CadastroLoginE2E.java)
+percorre o cadastro e o login do cliente pela mesma via. O que não aparece na tela — o
+hash MD5 da senha, a linha de endereço criada, as linhas de `tb_tokens` — é conferido por
+JDBC.
+
+| Caso | O que verifica | Resultado |
+| --- | --- | --- |
+| CT-AL-01 | Cadastro válido pela interface, com a senha gravada como hash e o endereço criado | Passa |
+| CT-AL-02 | Login logo depois do cadastro, com o formato do cookie e a linha em `tb_tokens` | Passa |
+| CT-AL-13 | Login com os campos vazios, recusado pela tela sem chamar o servidor | Passa |
+| CT-AL-07 | **Segurança (requisito não funcional):** o dono da conta continua entrando depois de um cadastro duplicado | `@Disabled`: [Lanchonete#8](https://github.com/RTV-QS/Lanchonete/issues/8) |
+| CT-AL-17 | **Segurança (requisito não funcional):** o logout encerra todas as sessões do cliente | `@Disabled`: [Lanchonete#11](https://github.com/RTV-QS/Lanchonete/issues/11) |
+
+Os dados de cada caso também nascem com nome único por execução. O endereço da aplicação
+sai de `-Dlanchonete.host`, com `localhost` como padrão, para a suíte rodar tanto no
+Codespaces quanto com os contêineres no WSL e o Maven no Windows.
+
 | Integrante | Funcionalidade | Classe de teste | Casos de teste |
 | --- | --- | --- | --- |
-| Rafaella Lenzi | Carrinho e finalização do pedido | [`CarrinhoE2E`](https://github.com/RTV-QS/Lanchonete/blob/master/src/test/java/e2e/CarrinhoE2E.java) | [CSV CT-CR](https://github.com/RTV-QS/Lanchonete/blob/master/docs/entrega1/testes-manuais/Carrinho/casos-teste-CT-CR.csv) · [screenshots](https://github.com/RTV-QS/Lanchonete/tree/master/docs/entrega2/e2e) |
+| Rafaella Lenzi | Carrinho e finalização do pedido | [`CarrinhoE2E`](https://github.com/RTV-QS/Lanchonete/blob/master/src/test/java/e2e/CarrinhoE2E.java) | [CSV CT-CR](https://github.com/RTV-QS/Lanchonete/blob/master/docs/entrega1/testes-manuais/Carrinho/casos-teste-CT-CR.csv) · [screenshots](https://github.com/RTV-QS/Lanchonete/tree/master/docs/entrega2/e2e/carrinho-screenshots) |
+| Leonardo Vaz | Cadastro e login do cliente | [`CadastroLoginE2E`](https://github.com/RTV-QS/Lanchonete/blob/master/src/test/java/e2e/CadastroLoginE2E.java) | [CSV CT-AL](https://github.com/RTV-QS/Lanchonete/blob/master/docs/entrega1/testes-manuais/CadastroLogin/casos-teste-CT-AL.csv) · [screenshots](https://github.com/RTV-QS/Lanchonete/tree/master/docs/entrega2/e2e/cadastro-login-screenshots) |
 
 ### Defeitos encontrados
 
@@ -204,8 +245,9 @@ Entrega 1 ([Adopet#3](https://github.com/RTV-QS/Adopet/issues/3) e
 | --- | --- | --- |
 | [Lanchonete#20](https://github.com/RTV-QS/Lanchonete/issues/20) | Pedido é registrado em nome do cliente informado na requisição, não do cliente logado | CT-CR-19 |
 
-O CT-CR-08 confirma, no teste de sistema, um defeito já aberto na Entrega 1
-([Lanchonete#1](https://github.com/RTV-QS/Lanchonete/issues/1)).
+Os casos CT-CR-08, CT-AL-07 e CT-AL-17 confirmam, no teste de sistema, defeitos já abertos
+na Entrega 1 ([Lanchonete#1](https://github.com/RTV-QS/Lanchonete/issues/1),
+[Lanchonete#8](https://github.com/RTV-QS/Lanchonete/issues/8) e [Lanchonete#11](https://github.com/RTV-QS/Lanchonete/issues/11)).
 
 ### Inspeção (SonarQube)
 
@@ -213,6 +255,13 @@ A inspeção usa o [SonarQube Cloud](https://sonarcloud.io/project/overview?id=R
 padrão (Sonar way). A análise "antes" é da `main`, com o código original, e a "depois" é da
 `main` depois do merge de cada correção. Cada integrante corrige os problemas de pelo menos uma classe.
 
+A correção do segredo do JWT muda a configuração da aplicação: o segredo passa a vir da
+propriedade `adopet.jwt.secret` ou da variável `ADOPET_JWT_SECRET`. Sem nenhuma das duas,
+a aplicação sobe com uma chave aleatória e registra aviso em log — os tokens emitidos
+deixam de valer a cada reinicialização, o que serve para desenvolvimento e não para
+produção.
+
 | Classe | Integrante | Problemas | Correções | Prints | PR |
 | --- | --- | --- | --- | --- | --- |
 | [`JpaDAO`](src/main/java/DAO/JpaDAO.java) | Rafaella Lenzi | `merge` descartava o retorno de `EntityManager.merge` (defeito latente, sem chamadores atuais); `ex.printStackTrace()` nos blocos `catch` | `merge` passou a devolver a entidade gerenciada; `java.util.logging.Logger` nos métodos com rollback; `try/catch` redundante removido de `removeById` | [antes](docs/entrega2/sonar/jpadao-antes.png) · [depois](docs/entrega2/sonar/jpadao-depois.png) | [#26](https://github.com/RTV-QS/Adopet/pull/26) |
+| [`AuthenticationResource`](src/main/java/com/trabappcorp/Adopet/AuthenticationResource.java) e [`AuthorizeFilter`](src/main/java/filters/AuthorizeFilter.java) | Leonardo Vaz | Segredo do JWT fixo no código e repetido nas duas classes (`java:S6437`, BLOCKER: “Credentials should not be hard-coded”) | Segredo externalizado em [`ChaveJwt`](src/main/java/Utils/ChaveJwt.java), resolvido por propriedade de sistema ou variável de ambiente, com chave aleatória e aviso em log quando não há configuração; as duas classes passaram a usar `ChaveJwt.get()` | a anexar | a abrir |

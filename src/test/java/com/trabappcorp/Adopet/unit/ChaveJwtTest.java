@@ -24,7 +24,7 @@ import Utils.ChaveJwt;
  *
  * A classe nasceu da correção do apontamento BLOCKER do SonarQube sobre o
  * segredo do JWT fixo em AuthenticationResource e em AuthorizeFilter
- * (java:S6418). Estes casos verificam a ordem de resolução do segredo, a
+ * (java:S6437). Estes casos verificam a ordem de resolução do segredo, a
  * recusa de chave curta demais para HS256 e o fato de a chave ser resolvida
  * uma única vez por execução.
  *
