@@ -15,6 +15,7 @@ import javax.ws.rs.core.Response;
 import org.junit.jupiter.api.AfterEach;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -793,5 +794,45 @@ class AuthenticationResourceTest {
         // antes de liberar a requisição; por isso é registrado como oportunidade
         // de programação defensiva e não como defeito.
         assertThrows(NullPointerException.class, () -> resource.check());
+    }
+
+    // =====================================================================
+    // Entrega 2 — casos acrescentados para fechar as arestas que a medição
+    // com JaCoCo apontou como não exercitadas (L163, L170 e L181 de register)
+    // =====================================================================
+
+    @Test
+    @DisplayName("CT-AU-49: Adotante válido é persistido como Adotante")
+    void registerCadastraAdotanteComOsDemaisCamposCorretos() {
+        Response response = registrarPessoa("ana", "senha123", "Ana Souza", "adotante",
+                "98765432100", DATA_ISO_COMPLETA);
+
+        assertEquals(200, response.getStatus());
+        assertEquals("Cadastro feito com sucesso", corpo(response).getString("mensagem"));
+
+        Usuario persistido = capturarUsuarioPersistido();
+        assertTrue(persistido instanceof Adotante);
+        assertEquals("ana", persistido.getLogin());
+        assertEquals("adotante", persistido.getPerfil());
+        assertEquals("98765432100", ((Adotante) persistido).getCPF());
+        // O adotante nasce com um filtro de busca associado, que é o que o
+        // AdotantesResource exige para funcionar.
+        assertNotNull(((Adotante) persistido).getFiltro());
+
+        // O nome de propósito não é verificado aqui: o defeito que o afeta está
+        // em CT-AU-19, desabilitado com a issue Adopet#6. Separar os dois faz o
+        // ramo do adotante (register, linhas 163 e 170) ser exercitado sem
+        // duplicar a asserção que aponta o defeito.
+    }
+
+    @Test
+    @DisplayName("CT-AU-50: Instituição sem capacidade")
+    void registerRejeitaInstituicaoSemCapacidade() {
+        Response response = registrarInstituicao("10", null, "REG-001",
+                "ONG certificada", "Abrigo LTDA", "2010-03-15T00:00:00Z");
+
+        assertEquals(400, response.getStatus());
+        assertEquals("Parâmetros faltantes ou inválidos", corpo(response).getString("mensagem"));
+        verify(usuarioDAO, never()).persist(any());
     }
 }

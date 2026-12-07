@@ -97,6 +97,7 @@
                         <param>com.trabappcorp.Adopet.AdotantesResource</param>
                         <param>com.trabappcorp.Adopet.AuthenticationResource</param>
                         <param>DAO.PetDAO</param>
+                        <param>Utils.ChaveJwt</param>
                     </targetClasses>
                     <targetTests>
                         <param>com.trabappcorp.Adopet.unit.*Test</param>

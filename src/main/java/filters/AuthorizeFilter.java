@@ -2,6 +2,7 @@ package filters;
 
 import DAO.UsuarioDAO;
 import HttpErrors.Unauthorized;
+import Utils.ChaveJwt;
 import Utils.JSONBuilder;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
@@ -9,10 +10,8 @@ import io.jsonwebtoken.Jws;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.MalformedJwtException;
 import io.jsonwebtoken.UnsupportedJwtException;
-import io.jsonwebtoken.security.Keys;
 import io.jsonwebtoken.security.SignatureException;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import javax.crypto.SecretKey;
 import javax.ws.rs.Priorities;
 import javax.ws.rs.container.ContainerRequestContext;
@@ -33,9 +32,7 @@ import modelo.Usuario;
 @Priority(Priorities.AUTHENTICATION)
 public class AuthorizeFilter implements ContainerRequestFilter {
 
-    private final SecretKey CHAVE
-            = Keys.hmacShaKeyFor("7f-j&CKk=coNzZc0y7_4obMP?#TfcYq%fcD0mDpenW2nc!lfGoZ|d?f&RNbDHUX6"
-                    .getBytes(StandardCharsets.UTF_8));
+    private final SecretKey CHAVE = ChaveJwt.get();
     @Context
     private HttpServletRequest servletRequest;
 
