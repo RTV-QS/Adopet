@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>ChaveJwt.java</h1>
+
+<table class="src">
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package Utils;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import io.jsonwebtoken.SignatureAlgorithm;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import io.jsonwebtoken.security.Keys;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.nio.charset.StandardCharsets;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.logging.Logger;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import javax.crypto.SecretKey;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/**</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * Chave usada para assinar e para validar o token de autentica&#231;&#227;o.</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> *</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * O segredo era um literal repetido em AuthenticationResource e em</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * AuthorizeFilter. Qualquer pessoa com acesso ao reposit&#243;rio podia assinar um</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * token v&#225;lido, e troc&#225;-lo exigia alterar o c&#243;digo. O SonarQube marcava as duas</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * ocorr&#234;ncias como BLOCKER (java:S6437, &#34;Credentials should not be hard-coded&#34;).</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> *</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * Agora o segredo vem de fora, nesta ordem:</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> *</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * &#60;ol&#62;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> *   &#60;li&#62;a propriedade de sistema {@value #PROPRIEDADE};&#60;/li&#62;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> *   &#60;li&#62;a vari&#225;vel de ambiente {@value #VARIAVEL};&#60;/li&#62;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> *   &#60;li&#62;n&#227;o havendo nenhuma das duas, uma chave aleat&#243;ria criada ao iniciar.&#60;/li&#62;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * &#60;/ol&#62;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> *</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * O terceiro caso mant&#233;m a aplica&#231;&#227;o funcionando sem configura&#231;&#227;o, mas os</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * tokens deixam de valer quando o processo reinicia, porque a chave muda. Por</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * isso ele registra um aviso: &#233; aceit&#225;vel em desenvolvimento e n&#227;o em produ&#231;&#227;o,</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * onde o segredo deve ser configurado e girado fora do c&#243;digo.</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> *</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_30'/>
+30
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_30'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * A chave &#233; resolvida uma &#250;nica vez e guardada, de modo que todos os tokens de</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_31'/>
+31
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_31'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * uma mesma execu&#231;&#227;o s&#227;o assinados e verificados com o mesmo segredo.</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_32'/>
+32
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_32'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> */</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_33'/>
+33
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_33'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>public final class ChaveJwt {</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_34'/>
+34
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_34'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_35'/>
+35
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_35'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /** Propriedade de sistema consultada primeiro. */</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_36'/>
+36
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_36'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public static final String PROPRIEDADE = &#34;adopet.jwt.secret&#34;;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_37'/>
+37
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_37'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_38'/>
+38
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_38'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /** Vari&#225;vel de ambiente consultada quando a propriedade n&#227;o est&#225; definida. */</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_39'/>
+39
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_39'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public static final String VARIAVEL = &#34;ADOPET_JWT_SECRET&#34;;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_40'/>
+40
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_40'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_41'/>
+41
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_41'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /** HS256 exige uma chave de pelo menos 256 bits. */</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_42'/>
+42
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_42'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private static final int MINIMO_DE_BYTES = 32;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_43'/>
+43
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_43'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_44'/>
+44
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_44'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    private static final Logger LOGGER = Logger.getLogger(ChaveJwt.class.getName());</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_45'/>
+45
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_45'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_46'/>
+46
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_46'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private static volatile SecretKey chave;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_47'/>
+47
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_47'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='uncovered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_48'/>
+48
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_48'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='uncovered'><pre><span  class=''>    private ChaveJwt() {</span></pre></td></tr>
+
+<tr>
+<td class='uncovered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_49'/>
+49
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_49'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='uncovered'><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_50'/>
+50
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_50'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_51'/>
+51
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_51'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /** Devolve a chave em uso, resolvendo-a na primeira chamada. */</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_52'/>
+52
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_52'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public static SecretKey get() {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_53'/>
+53
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_53'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        SecretKey resolvida = chave;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_54'/>
+54
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_54'>1</a>
+<span>
+1. get : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (resolvida == null) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_55'/>
+55
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_55'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            synchronized (ChaveJwt.class) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_56'/>
+56
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_56'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                resolvida = chave;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_57'/>
+57
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_57'>1</a>
+<span>
+1. get : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>                if (resolvida == null) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_58'/>
+58
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_58'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                    resolvida = resolver();</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_59'/>
+59
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_59'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                    chave = resolvida;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_60'/>
+60
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_60'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_61'/>
+61
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_61'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_62'/>
+62
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_62'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_63'/>
+63
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_63'>1</a>
+<span>
+1. get : replaced return value with null for Utils/ChaveJwt::get &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return resolvida;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_64'/>
+64
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_64'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_65'/>
+65
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_65'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_66'/>
+66
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_66'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private static SecretKey resolver() {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_67'/>
+67
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_67'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        String segredo = System.getProperty(PROPRIEDADE);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_68'/>
+68
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_68'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_69'/>
+69
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_69'>1</a>
+<span>
+1. resolver : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (!ValidationWrapper.isSet(segredo)) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_70'/>
+70
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_70'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            segredo = System.getenv(VARIAVEL);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_71'/>
+71
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_71'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_72'/>
+72
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_72'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_73'/>
+73
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_73'>1</a>
+<span>
+1. resolver : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (!ValidationWrapper.isSet(segredo)) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_74'/>
+74
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_74'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            LOGGER.warning(() -&#62; &#34;Nenhum segredo configurado em &#34; + PROPRIEDADE + &#34; nem em &#34;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_75'/>
+75
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_75'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                    + VARIAVEL + &#34;. Uma chave aleatoria foi gerada para esta execucao: &#34;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_76'/>
+76
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_76'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                    + &#34;os tokens emitidos agora deixam de valer quando a aplicacao reiniciar. &#34;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_77'/>
+77
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_77'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                    + &#34;Configure o segredo fora do codigo antes de usar em producao.&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_78'/>
+78
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_78'>1</a>
+<span>
+1. resolver : replaced return value with null for Utils/ChaveJwt::resolver &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            return Keys.secretKeyFor(SignatureAlgorithm.HS256);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_79'/>
+79
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_79'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_80'/>
+80
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_80'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_81'/>
+81
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_81'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        byte[] bytes = segredo.getBytes(StandardCharsets.UTF_8);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_82'/>
+82
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_82'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_83'/>
+83
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_83'>2</a>
+<span>
+1. resolver : changed conditional boundary &rarr; KILLED<br/>
+2. resolver : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (bytes.length &#60; MINIMO_DE_BYTES) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_84'/>
+84
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_84'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new IllegalStateException(&#34;O segredo configurado em &#34; + PROPRIEDADE + &#34; ou em &#34;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_85'/>
+85
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_85'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                    + VARIAVEL + &#34; tem &#34; + bytes.length + &#34; bytes. HS256 exige pelo menos &#34;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_86'/>
+86
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_86'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>                    + MINIMO_DE_BYTES + &#34;.&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_87'/>
+87
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_87'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_88'/>
+88
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_88'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_89'/>
+89
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_89'>1</a>
+<span>
+1. resolver : replaced return value with null for Utils/ChaveJwt::resolver &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return Keys.hmacShaKeyFor(bytes);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_90'/>
+90
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_90'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7b53ea41_91'/>
+91
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_91'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7b53ea41_54'>54</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_54'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>get<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.ChaveJwtTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.ChaveJwtTest]/[method:aceitaSegredoNoLimiteMinimo()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7b53ea41_57'>57</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_57'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>get<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.ChaveJwtTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.ChaveJwtTest]/[method:aceitaSegredoNoLimiteMinimo()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7b53ea41_63'>63</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_63'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>get<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.ChaveJwtTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.ChaveJwtTest]/[method:aceitaSegredoNoLimiteMinimo()]</span></span> replaced return value with null for Utils/ChaveJwt::get &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7b53ea41_69'>69</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_69'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>resolver<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.ChaveJwtTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.ChaveJwtTest]/[method:usaOSegredoDaPropriedadeDeSistema()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7b53ea41_73'>73</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_73'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>resolver<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.ChaveJwtTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.ChaveJwtTest]/[method:resolveAChaveUmaUnicaVez()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7b53ea41_78'>78</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_78'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>resolver<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.ChaveJwtTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.ChaveJwtTest]/[method:propriedadeVaziaCaiNoCasoSemConfiguracao()]</span></span> replaced return value with null for Utils/ChaveJwt::resolver &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7b53ea41_83'>83</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_83'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>resolver<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.ChaveJwtTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.ChaveJwtTest]/[method:aceitaSegredoNoLimiteMinimo()]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>resolver<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.ChaveJwtTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.ChaveJwtTest]/[method:aceitaSegredoNoLimiteMinimo()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7b53ea41_89'>89</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7b53ea41_89'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>resolver<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.ChaveJwtTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.ChaveJwtTest]/[method:aceitaSegredoNoLimiteMinimo()]</span></span> replaced return value with null for Utils/ChaveJwt::resolver &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>com.trabappcorp.Adopet.unit.ChaveJwtTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.ChaveJwtTest]/[method:aceitaSegredoNoLimiteMinimo()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.ChaveJwtTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.ChaveJwtTest]/[method:usaOSegredoDaPropriedadeDeSistema()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.ChaveJwtTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.ChaveJwtTest]/[method:recusaSegredoAbaixoDoMinimo()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.ChaveJwtTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.ChaveJwtTest]/[method:resolveAChaveUmaUnicaVez()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.ChaveJwtTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.ChaveJwtTest]/[method:propriedadeVaziaCaiNoCasoSemConfiguracao()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerNaoUsaOsDaosEspecificosDePerfil()] (26 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:authenticateRejeitaLoginAusente()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:checkRetornaOUsuarioAutenticado()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:checkComUsuarioSemIdRetornaIdNulo()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:authenticateRejeitaLoginVazio()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:authenticateDiferenciaMaiusculasNaSenha()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerRejeitaNumeroDeEnderecoNaoNumerico()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerRejeitaLoginAusente()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerRejeitaPerfilAusente()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:authenticateRejeitaSenhaVazia()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:checkSemAtributoDeUsuarioPropagaNullPointer()] (1 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerRejeitaNomeAusente()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:authenticateRejeitaSenhaAusente()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:authenticateRejeitaSenhaIncorreta()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerRejeitaSenhaVazia()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerRejeitaLoginDuplicado()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:authenticateTrataSenhaEmBrancoComoPreenchida()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:authenticateRejeitaUsuarioInexistente()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerRejeitaDoadorSemCpf()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerRejeitaDataEmFormatoBrasileiro()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerRejeitaInstituicaoSemNumeroDeAnimais()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerRejeitaDataDeNascimentoAusenteComErroDeRequisicao()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerRejeitaPerfilComCaixaDiferente()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerAceitaCadastroSemEndereco()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerRejeitaAdotanteComCpfVazio()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerAceitaDataNoFormatoIsoCompleto()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerRejeitaNumeroDeEnderecoVazio()] (1 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerCadastraDoadorValido()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerRetornaErroInternoQuandoPersistFalha()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerRejeitaInstituicaoSemCapacidade()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerRejeitaPerfilDesconhecido()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerRejeitaInstituicaoSemRazaoSocial()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerRejeitaNumeroDeAnimaisNaoNumerico()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerRejeitaInstituicaoSemNumeroDeRegistro()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerCadastraAdotanteComOsDemaisCamposCorretos()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerCadastraInstituicaoValida()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerRejeitaInstituicaoSemDataDeFundacao()] (1 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerAceitaInstituicaoComZeroAnimais()] (0 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:registerRepassaOEnderecoCompleto()] (1 ms)</li><li>com.trabappcorp.Adopet.unit.AuthenticationResourceTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.AuthenticationResourceTest]/[method:authenticateAceitaCredenciaisValidas()] (45 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.17.0
+
+</body>
+</html>

@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthenticationResource.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Adopet</a> &gt; <a href="index.source.html" class="el_package">com.trabappcorp.Adopet</a> &gt; <span class="el_source">AuthenticationResource.java</span></div><h1>AuthenticationResource.java</h1><pre class="source lang-java linenums">package com.trabappcorp.Adopet;
+
+import DAO.AdotanteDAO;
+import DAO.DoadorDAO;
+import DAO.InstituicaoDAO;
+import DAO.UsuarioDAO;
+import HttpErrors.BadRequest;
+import HttpErrors.HttpError;
+import Utils.ChaveJwt;
+import Utils.JSONBuilder;
+import Utils.ValidationWrapper;
+import filters.Authorize;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.SignatureAlgorithm;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Date;
+import javax.crypto.SecretKey;
+import javax.json.Json;
+import javax.json.JsonBuilderFactory;
+import javax.json.JsonObjectBuilder;
+import javax.servlet.http.HttpServletRequest;
+import javax.ws.rs.Consumes;
+import javax.ws.rs.FormParam;
+import javax.ws.rs.GET;
+import javax.ws.rs.POST;
+import javax.ws.rs.Path;
+import javax.ws.rs.Produces;
+import javax.ws.rs.core.Context;
+import javax.ws.rs.core.MediaType;
+import javax.ws.rs.core.Response;
+import modelo.Adotante;
+import modelo.Doador;
+import modelo.Endereco;
+import modelo.Instituicao;
+import modelo.Usuario;
+
+@Path(&quot;/auth&quot;)
+<span class="fc" id="L40">public class AuthenticationResource {</span>
+
+<span class="fc" id="L42">    private final SecretKey CHAVE = ChaveJwt.get();</span>
+
+    private @Context
+    HttpServletRequest servletRequest;
+
+    @POST
+    @Path(&quot;login&quot;)
+    @Produces(MediaType.APPLICATION_JSON)
+    @Consumes(MediaType.APPLICATION_FORM_URLENCODED)
+    public Response authenticate(@FormParam(&quot;login&quot;) String login, @FormParam(&quot;senha&quot;) String senha) {
+
+<span class="fc" id="L53">        UsuarioDAO usuarioDAO = UsuarioDAO.getInstance();</span>
+<span class="fc" id="L54">        JSONBuilder responseJson = new JSONBuilder();</span>
+        
+        try {
+
+<span class="fc bfc" id="L58" title="All 4 branches covered.">            if (!ValidationWrapper.isSet(login) || !ValidationWrapper.isSet(senha)) {</span>
+<span class="fc" id="L59">                throw new HttpErrors.BadRequest(&quot;Falta parâmetros&quot;);</span>
+            }
+
+<span class="fc" id="L62">            Usuario usuarioEncontrado = usuarioDAO.findByLogin(login);</span>
+
+<span class="fc bfc" id="L64" title="All 4 branches covered.">            if (usuarioEncontrado != null &amp;&amp; usuarioEncontrado.getSenha().equals(senha)) {</span>
+<span class="fc" id="L65">                String jwtToken = Jwts.builder()</span>
+<span class="fc" id="L66">                        .setSubject(usuarioEncontrado.getLogin())</span>
+<span class="fc" id="L67">                        .setIssuer(&quot;my_app&quot;)</span>
+<span class="fc" id="L68">                        .setIssuedAt(new Date())</span>
+<span class="fc" id="L69">                        .signWith(CHAVE, SignatureAlgorithm.HS256)</span>
+<span class="fc" id="L70">                        .compact();</span>
+
+<span class="fc" id="L72">                responseJson.add(&quot;token&quot;, jwtToken);</span>
+
+<span class="fc" id="L74">                return Response.status(Response.Status.OK)</span>
+<span class="fc" id="L75">                        .entity(</span>
+                                responseJson
+<span class="fc" id="L77">                                        .build()</span>
+<span class="fc" id="L78">                        ).build();</span>
+            } else {
+<span class="fc" id="L80">                throw new HttpErrors.Unauthorized(&quot;Usuário e/ou senha inválidos&quot;);</span>
+            }
+<span class="fc" id="L82">        } catch (HttpErrors.HttpError httpError) {</span>
+<span class="fc" id="L83">            return Response.status(httpError.getStatus())</span>
+<span class="fc" id="L84">                    .entity(</span>
+                            responseJson
+<span class="fc" id="L86">                                    .add(&quot;mensagem&quot;, httpError.getMessage())</span>
+<span class="fc" id="L87">                                    .build()</span>
+<span class="fc" id="L88">                    ).build();</span>
+<span class="nc" id="L89">        } catch (Exception ex) {</span>
+<span class="nc" id="L90">            return Response.status(</span>
+                    Response.Status.INTERNAL_SERVER_ERROR
+<span class="nc" id="L92">            ).entity(ex.getMessage())</span>
+<span class="nc" id="L93">                    .build();</span>
+        }
+    }
+
+    @POST
+    @Path(&quot;register&quot;)
+    @Produces(MediaType.APPLICATION_JSON)
+    @Consumes(MediaType.APPLICATION_FORM_URLENCODED)
+    public Response register(
+            @FormParam(&quot;login&quot;) String login,
+            @FormParam(&quot;senha&quot;) String senha,
+            @FormParam(&quot;nome&quot;) String nome,
+            @FormParam(&quot;perfil&quot;) String perfil,
+            // endereco
+            @FormParam(&quot;cidade&quot;) String cidade,
+            @FormParam(&quot;bairro&quot;) String bairro,
+            @FormParam(&quot;estado&quot;) String estado,
+            @FormParam(&quot;rua&quot;) String rua,
+            @FormParam(&quot;numero&quot;) String numero_str, // int
+            @FormParam(&quot;complemento&quot;) String complemento,
+            // pessoa (adotante|doador)
+            @FormParam(&quot;cpf&quot;) String cpf,
+            @FormParam(&quot;dataNascimento&quot;) String dataNascimento_str, // date
+            // instituicao
+            @FormParam(&quot;numAnimais&quot;) String num_animais_str, // int
+            @FormParam(&quot;capacidade&quot;) String capacidade_str, // int
+            @FormParam(&quot;numRegistro&quot;) String num_registro,
+            @FormParam(&quot;certificacoes&quot;) String certificacoes,
+            @FormParam(&quot;razaoSocial&quot;) String razaoSocial,
+            @FormParam(&quot;dataFundacao&quot;) String data_fundacao_str // date
+    ) {
+
+<span class="fc" id="L125">        JSONBuilder responseJson = new JSONBuilder();</span>
+
+        try {
+
+<span class="fc" id="L129">            UsuarioDAO usuarioDAO = UsuarioDAO.getInstance();</span>
+<span class="fc" id="L130">            Usuario usuarioEncontrado = usuarioDAO.findByLogin(login);</span>
+
+<span class="fc" id="L132">            if (</span>
+<span class="fc bfc" id="L133" title="All 4 branches covered.">                !ValidationWrapper.isSet(login) || !ValidationWrapper.isSet(senha) || </span>
+<span class="fc bfc" id="L134" title="All 4 branches covered.">                !ValidationWrapper.isSet(nome) || !ValidationWrapper.isSet(perfil)</span>
+            ) {
+<span class="fc" id="L136">                throw new HttpErrors.BadRequest(&quot;Parâmetros faltantes ou inválidos&quot;);</span>
+            }
+
+<span class="fc bfc" id="L139" title="All 2 branches covered.">            if (usuarioEncontrado != null) {</span>
+<span class="fc" id="L140">                throw new HttpErrors.BadRequest(&quot;Usuário já existe&quot;);</span>
+            }
+
+<span class="fc" id="L143">            Usuario novoUsuario = null;</span>
+
+<span class="fc" id="L145">            Integer numero = null;</span>
+<span class="fc bfc" id="L146" title="All 2 branches covered.">            if (numero_str != null) {</span>
+<span class="fc" id="L147">                numero = ValidationWrapper.parseInt(&quot;numero&quot;, numero_str);</span>
+            }
+
+<span class="fc" id="L150">            Endereco endereco = new Endereco(cidade, bairro, estado, rua, numero, complemento);</span>
+
+<span class="fc bfc" id="L152" title="All 4 branches covered.">            if (perfil.equals(&quot;doador&quot;) || perfil.equals(&quot;adotante&quot;)) {</span>
+
+<span class="fc bfc" id="L154" title="All 2 branches covered.">                if (!ValidationWrapper.isSet(cpf)) {</span>
+<span class="fc" id="L155">                    throw new HttpErrors.BadRequest(&quot;Parâmetros faltantes ou inválidos&quot;);</span>
+                }
+
+<span class="fc" id="L158">                Date dataNascimento = ValidationWrapper.parseDate(&quot;dataNascimento&quot;, dataNascimento_str);</span>
+
+<span class="fc bfc" id="L160" title="All 2 branches covered.">                if (perfil.equals(&quot;doador&quot;)) {</span>
+<span class="fc" id="L161">                    DoadorDAO doadorDAO = DoadorDAO.getInstance();</span>
+<span class="fc" id="L162">                    novoUsuario = new Doador(</span>
+                            login, senha, endereco, nome, perfil,
+                            cpf, dataNascimento
+                    );
+
+<span class="pc bpc" id="L167" title="1 of 2 branches missed.">                } else if (perfil.equals(&quot;adotante&quot;)) {</span>
+<span class="fc" id="L168">                    AdotanteDAO adotanteDAO = AdotanteDAO.getInstance();</span>
+<span class="fc" id="L169">                    novoUsuario = new Adotante(</span>
+                            login, senha, endereco, login, perfil,
+                            cpf, dataNascimento
+                    );
+
+                }
+<span class="fc bfc" id="L175" title="All 2 branches covered.">            } else if (perfil.equals(&quot;instituicao&quot;)) {</span>
+
+<span class="fc bfc" id="L177" title="All 2 branches covered.">                if (!ValidationWrapper.isSet(num_animais_str)</span>
+<span class="fc bfc" id="L178" title="All 2 branches covered.">                        || !ValidationWrapper.isSet(capacidade_str)</span>
+<span class="fc bfc" id="L179" title="All 2 branches covered.">                        || !ValidationWrapper.isSet(data_fundacao_str)</span>
+<span class="fc bfc" id="L180" title="All 2 branches covered.">                        || !ValidationWrapper.isSet(razaoSocial)</span>
+<span class="fc bfc" id="L181" title="All 2 branches covered.">                        || !ValidationWrapper.isSet(num_registro)) {</span>
+<span class="fc" id="L182">                    throw new HttpErrors.BadRequest(&quot;Parâmetros faltantes ou inválidos&quot;);</span>
+                }
+
+<span class="fc" id="L185">                Integer num_animais = null;</span>
+<span class="fc" id="L186">                num_animais = ValidationWrapper.parseInt(&quot;numAnimais&quot;, num_animais_str);</span>
+
+<span class="fc" id="L188">                Integer capacidade = null;</span>
+<span class="fc" id="L189">                capacidade = ValidationWrapper.parseInt(&quot;capacidade&quot;, capacidade_str);</span>
+
+<span class="fc" id="L191">                Date data_fundacao = null;</span>
+<span class="fc" id="L192">                data_fundacao = ValidationWrapper.parseDate(&quot;dataFundacao&quot;, data_fundacao_str);</span>
+
+<span class="fc" id="L194">                novoUsuario = new Instituicao(</span>
+                        login, senha, endereco, nome, perfil,
+<span class="fc" id="L196">                        num_animais,</span>
+<span class="fc" id="L197">                        capacidade,</span>
+                        num_registro,
+                        certificacoes,
+                        razaoSocial,
+                        data_fundacao
+                );
+<span class="fc" id="L203">            } else {</span>
+<span class="fc" id="L204">                throw new BadRequest(&quot;Perfil inválido&quot;);</span>
+            }
+
+<span class="fc" id="L207">            usuarioDAO.persist(novoUsuario);</span>
+
+<span class="fc" id="L209">            return Response.status(Response.Status.OK)</span>
+<span class="fc" id="L210">                    .entity(</span>
+                            responseJson
+<span class="fc" id="L212">                                    .add(&quot;mensagem&quot;, &quot;Cadastro feito com sucesso&quot;)</span>
+<span class="fc" id="L213">                                    .add(&quot;login&quot;, novoUsuario.getLogin())</span>
+<span class="fc" id="L214">                                    .build()</span>
+<span class="fc" id="L215">                    ).build();</span>
+<span class="fc" id="L216">        } catch (HttpErrors.HttpError httpError) {</span>
+<span class="fc" id="L217">            return Response.status(httpError.getStatus())</span>
+<span class="fc" id="L218">                    .entity(</span>
+                            responseJson
+<span class="fc" id="L220">                                    .add(&quot;mensagem&quot;, httpError.getMessage())</span>
+<span class="fc" id="L221">                                    .build()</span>
+<span class="fc" id="L222">                    ).build();</span>
+<span class="fc" id="L223">        } catch (Exception ex) {</span>
+<span class="fc" id="L224">            System.out.println(ex);</span>
+<span class="fc" id="L225">            return Response.status(</span>
+                    Response.Status.INTERNAL_SERVER_ERROR
+<span class="fc" id="L227">            ).entity(responseJson.add(&quot;mensagem&quot;, &quot;Erro interno&quot;).build())</span>
+<span class="fc" id="L228">                    .build();</span>
+        }
+
+    }
+
+    @GET
+    @Path(&quot;check&quot;)
+    @Authorize
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response check() {
+
+<span class="fc" id="L239">        JSONBuilder json = new JSONBuilder();</span>
+
+<span class="fc" id="L241">        Usuario usuario = (Usuario) this.servletRequest.getAttribute(&quot;usuario&quot;);</span>
+
+<span class="fc" id="L243">        return Response.status(Response.Status.OK)</span>
+<span class="fc" id="L244">                .entity(</span>
+                        json
+<span class="fc" id="L246">                                .add(&quot;mensagem&quot;, &quot;sucesso&quot;)</span>
+<span class="fc" id="L247">                                .add(&quot;login&quot;, usuario.getLogin())</span>
+<span class="fc" id="L248">                                .add(&quot;id&quot;, usuario.getId())</span>
+<span class="fc" id="L249">                                .build()</span>
+<span class="fc" id="L250">                ).build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

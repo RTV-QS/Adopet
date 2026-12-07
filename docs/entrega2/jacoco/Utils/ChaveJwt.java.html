@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ChaveJwt.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Adopet</a> &gt; <a href="index.source.html" class="el_package">Utils</a> &gt; <span class="el_source">ChaveJwt.java</span></div><h1>ChaveJwt.java</h1><pre class="source lang-java linenums">package Utils;
+
+import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.security.Keys;
+import java.nio.charset.StandardCharsets;
+import java.util.logging.Logger;
+import javax.crypto.SecretKey;
+
+/**
+ * Chave usada para assinar e para validar o token de autenticação.
+ *
+ * O segredo era um literal repetido em AuthenticationResource e em
+ * AuthorizeFilter. Qualquer pessoa com acesso ao repositório podia assinar um
+ * token válido, e trocá-lo exigia alterar o código. O SonarQube marcava as duas
+ * ocorrências como BLOCKER (java:S6437, &quot;Credentials should not be hard-coded&quot;).
+ *
+ * Agora o segredo vem de fora, nesta ordem:
+ *
+ * &lt;ol&gt;
+ *   &lt;li&gt;a propriedade de sistema {@value #PROPRIEDADE};&lt;/li&gt;
+ *   &lt;li&gt;a variável de ambiente {@value #VARIAVEL};&lt;/li&gt;
+ *   &lt;li&gt;não havendo nenhuma das duas, uma chave aleatória criada ao iniciar.&lt;/li&gt;
+ * &lt;/ol&gt;
+ *
+ * O terceiro caso mantém a aplicação funcionando sem configuração, mas os
+ * tokens deixam de valer quando o processo reinicia, porque a chave muda. Por
+ * isso ele registra um aviso: é aceitável em desenvolvimento e não em produção,
+ * onde o segredo deve ser configurado e girado fora do código.
+ *
+ * A chave é resolvida uma única vez e guardada, de modo que todos os tokens de
+ * uma mesma execução são assinados e verificados com o mesmo segredo.
+ */
+public final class ChaveJwt {
+
+    /** Propriedade de sistema consultada primeiro. */
+    public static final String PROPRIEDADE = &quot;adopet.jwt.secret&quot;;
+
+    /** Variável de ambiente consultada quando a propriedade não está definida. */
+    public static final String VARIAVEL = &quot;ADOPET_JWT_SECRET&quot;;
+
+    /** HS256 exige uma chave de pelo menos 256 bits. */
+    private static final int MINIMO_DE_BYTES = 32;
+
+<span class="fc" id="L44">    private static final Logger LOGGER = Logger.getLogger(ChaveJwt.class.getName());</span>
+
+    private static volatile SecretKey chave;
+
+    private ChaveJwt() {
+    }
+
+    /** Devolve a chave em uso, resolvendo-a na primeira chamada. */
+    public static SecretKey get() {
+<span class="fc" id="L53">        SecretKey resolvida = chave;</span>
+<span class="fc bfc" id="L54" title="All 2 branches covered.">        if (resolvida == null) {</span>
+<span class="fc" id="L55">            synchronized (ChaveJwt.class) {</span>
+<span class="fc" id="L56">                resolvida = chave;</span>
+<span class="pc bpc" id="L57" title="1 of 2 branches missed.">                if (resolvida == null) {</span>
+<span class="fc" id="L58">                    resolvida = resolver();</span>
+<span class="fc" id="L59">                    chave = resolvida;</span>
+                }
+<span class="fc" id="L61">            }</span>
+        }
+<span class="fc" id="L63">        return resolvida;</span>
+    }
+
+    private static SecretKey resolver() {
+<span class="fc" id="L67">        String segredo = System.getProperty(PROPRIEDADE);</span>
+
+<span class="fc bfc" id="L69" title="All 2 branches covered.">        if (!ValidationWrapper.isSet(segredo)) {</span>
+<span class="fc" id="L70">            segredo = System.getenv(VARIAVEL);</span>
+        }
+
+<span class="fc bfc" id="L73" title="All 2 branches covered.">        if (!ValidationWrapper.isSet(segredo)) {</span>
+<span class="fc" id="L74">            LOGGER.warning(() -&gt; &quot;Nenhum segredo configurado em &quot; + PROPRIEDADE + &quot; nem em &quot;</span>
+                    + VARIAVEL + &quot;. Uma chave aleatoria foi gerada para esta execucao: &quot;
+                    + &quot;os tokens emitidos agora deixam de valer quando a aplicacao reiniciar. &quot;
+                    + &quot;Configure o segredo fora do codigo antes de usar em producao.&quot;);
+<span class="fc" id="L78">            return Keys.secretKeyFor(SignatureAlgorithm.HS256);</span>
+        }
+
+<span class="fc" id="L81">        byte[] bytes = segredo.getBytes(StandardCharsets.UTF_8);</span>
+
+<span class="fc bfc" id="L83" title="All 2 branches covered.">        if (bytes.length &lt; MINIMO_DE_BYTES) {</span>
+<span class="fc" id="L84">            throw new IllegalStateException(&quot;O segredo configurado em &quot; + PROPRIEDADE + &quot; ou em &quot;</span>
+                    + VARIAVEL + &quot; tem &quot; + bytes.length + &quot; bytes. HS256 exige pelo menos &quot;
+                    + MINIMO_DE_BYTES + &quot;.&quot;);
+        }
+
+<span class="fc" id="L89">        return Keys.hmacShaKeyFor(bytes);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

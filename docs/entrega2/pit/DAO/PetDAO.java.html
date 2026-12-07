@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>PetDAO.java</h1>
+
+<table class="src">
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/*</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * To change this license header, choose License Headers in Project Properties.</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * To change this template file, choose Tools | Templates</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * and open the template in the editor.</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> */</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package DAO;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.ArrayList;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.List;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import javax.persistence.TypedQuery;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import javax.persistence.criteria.CriteriaBuilder;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import javax.persistence.criteria.CriteriaQuery;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import javax.persistence.criteria.Join;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import javax.persistence.criteria.ParameterExpression;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import javax.persistence.criteria.Predicate;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import javax.persistence.criteria.Root;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import modelo.Adotante;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import modelo.FiltroAdotante;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import modelo.Pet;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import modelo.Variacao;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/**</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> *</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> * @author Mac</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''> */</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>public class PetDAO extends JpaDAO&#60;Pet&#62; {</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private static PetDAO instance;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_30'/>
+30
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_30'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public static PetDAO getInstance() {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_31'/>
+31
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_31'>1</a>
+<span>
+1. getInstance : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (instance == null) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_32'/>
+32
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_32'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            instance = new PetDAO();</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_33'/>
+33
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_33'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_34'/>
+34
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_34'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_35'/>
+35
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_35'>1</a>
+<span>
+1. getInstance : replaced return value with null for DAO/PetDAO::getInstance &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return instance;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_36'/>
+36
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_36'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_37'/>
+37
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_37'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_38'/>
+38
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_38'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private PetDAO() {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_39'/>
+39
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_39'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        super(Pet.class);</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_40'/>
+40
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_40'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_41'/>
+41
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_41'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_42'/>
+42
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_42'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /**</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_43'/>
+43
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_43'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * Busca os pets compat&#237;veis com o filtro do adotante.</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_44'/>
+44
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_44'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     *</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_45'/>
+45
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_45'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * A consulta &#233; montada com a Criteria API, sem concatenar JPQL: cada campo</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_46'/>
+46
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_46'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * n&#227;o nulo do filtro vira uma restri&#231;&#227;o, e o valor entra sempre como</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_47'/>
+47
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_47'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * par&#226;metro vinculado. Campos nulos n&#227;o restringem a busca.</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_48'/>
+48
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_48'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     */</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_49'/>
+49
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_49'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public List&#60;Pet&#62; findPetsFor(Adotante adotante) {</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_50'/>
+50
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_50'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_51'/>
+51
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_51'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        FiltroAdotante filtro = adotante.getFiltro();</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_52'/>
+52
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_52'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_53'/>
+53
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_53'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        CriteriaBuilder cb = this.entityManager.getCriteriaBuilder();</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_54'/>
+54
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_54'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        CriteriaQuery&#60;Pet&#62; criteria = cb.createQuery(Pet.class);</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_55'/>
+55
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_55'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        Root&#60;Pet&#62; pet = criteria.from(Pet.class);</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_56'/>
+56
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_56'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        Join&#60;Pet, Variacao&#62; variacao = pet.join(&#34;variacao&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_57'/>
+57
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_57'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_58'/>
+58
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_58'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        List&#60;Predicate&#62; restricoes = new ArrayList&#60;&#62;();</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_59'/>
+59
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_59'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_60'/>
+60
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_60'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        Double alturaMenor = filtro.getAlturaMenor();</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_61'/>
+61
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_61'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        ParameterExpression&#60;Double&#62; pAlturaMenor = cb.parameter(Double.class, &#34;alturaMenor&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_62'/>
+62
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_62'>1</a>
+<span>
+1. findPetsFor : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (alturaMenor != null) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_63'/>
+63
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_63'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            restricoes.add(cb.lessThan(pet.&#60;Double&#62;get(&#34;altura&#34;), pAlturaMenor));</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_64'/>
+64
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_64'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_65'/>
+65
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_65'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        Double gastoMensalMenor = filtro.getGastoMensalMenor();</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_66'/>
+66
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_66'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        ParameterExpression&#60;Double&#62; pGastoMensalMenor = cb.parameter(Double.class, &#34;gastoMensalMenor&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_67'/>
+67
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_67'>1</a>
+<span>
+1. findPetsFor : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (gastoMensalMenor != null) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_68'/>
+68
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_68'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            restricoes.add(cb.lessThan(pet.&#60;Double&#62;get(&#34;gastoMensal&#34;), pGastoMensalMenor));</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_69'/>
+69
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_69'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_70'/>
+70
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_70'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        Double pesoMenor = filtro.getPesoMenor();</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_71'/>
+71
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_71'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        ParameterExpression&#60;Double&#62; pPesoMenor = cb.parameter(Double.class, &#34;pesoMenor&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_72'/>
+72
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_72'>1</a>
+<span>
+1. findPetsFor : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (pesoMenor != null) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_73'/>
+73
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_73'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            restricoes.add(cb.lessThan(pet.&#60;Double&#62;get(&#34;peso&#34;), pPesoMenor));</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_74'/>
+74
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_74'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_75'/>
+75
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_75'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        String especie = filtro.getEspecie();</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_76'/>
+76
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_76'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        ParameterExpression&#60;String&#62; pEspecie = cb.parameter(String.class, &#34;especie&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_77'/>
+77
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_77'>1</a>
+<span>
+1. findPetsFor : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (especie != null) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_78'/>
+78
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_78'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            restricoes.add(cb.equal(variacao.get(&#34;especie&#34;), pEspecie));</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_79'/>
+79
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_79'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_80'/>
+80
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_80'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        String porte = filtro.getPorte();</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_81'/>
+81
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_81'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        ParameterExpression&#60;String&#62; pPorte = cb.parameter(String.class, &#34;porte&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_82'/>
+82
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_82'>1</a>
+<span>
+1. findPetsFor : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (porte != null) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_83'/>
+83
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_83'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            restricoes.add(cb.equal(variacao.get(&#34;porte&#34;), pPorte));</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_84'/>
+84
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_84'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_85'/>
+85
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_85'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        String raca = filtro.getRaca();</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_86'/>
+86
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_86'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        ParameterExpression&#60;String&#62; pRaca = cb.parameter(String.class, &#34;raca&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_87'/>
+87
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_87'>1</a>
+<span>
+1. findPetsFor : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (raca != null) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_88'/>
+88
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_88'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            restricoes.add(cb.equal(variacao.get(&#34;raca&#34;), pRaca));</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_89'/>
+89
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_89'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_90'/>
+90
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_90'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_91'/>
+91
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_91'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        criteria.select(pet);</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_92'/>
+92
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_92'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        criteria.where(restricoes.toArray(new Predicate[0]));</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_93'/>
+93
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_93'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_94'/>
+94
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_94'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        TypedQuery&#60;Pet&#62; query = this.entityManager.createQuery(criteria);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_95'/>
+95
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_95'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_96'/>
+96
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_96'>1</a>
+<span>
+1. findPetsFor : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (alturaMenor != null) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_97'/>
+97
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_97'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            query.setParameter(pAlturaMenor, alturaMenor);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_98'/>
+98
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_98'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_99'/>
+99
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_99'>1</a>
+<span>
+1. findPetsFor : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (gastoMensalMenor != null) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_100'/>
+100
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_100'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            query.setParameter(pGastoMensalMenor, gastoMensalMenor);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_101'/>
+101
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_101'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_102'/>
+102
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_102'>1</a>
+<span>
+1. findPetsFor : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (pesoMenor != null) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_103'/>
+103
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_103'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            query.setParameter(pPesoMenor, pesoMenor);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_104'/>
+104
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_104'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_105'/>
+105
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_105'>1</a>
+<span>
+1. findPetsFor : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (especie != null) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_106'/>
+106
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_106'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            query.setParameter(pEspecie, especie);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_107'/>
+107
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_107'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_108'/>
+108
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_108'>1</a>
+<span>
+1. findPetsFor : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (porte != null) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_109'/>
+109
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_109'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            query.setParameter(pPorte, porte);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_110'/>
+110
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_110'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_111'/>
+111
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_111'>1</a>
+<span>
+1. findPetsFor : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (raca != null) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_112'/>
+112
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_112'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            query.setParameter(pRaca, raca);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_113'/>
+113
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_113'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_114'/>
+114
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_114'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_115'/>
+115
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_115'>1</a>
+<span>
+1. findPetsFor : replaced return value with Collections.emptyList for DAO/PetDAO::findPetsFor &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return query.getResultList();</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_116'/>
+116
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_116'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_117'/>
+117
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_117'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@1787edcc_118'/>
+118
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_118'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1787edcc_31'>31</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_31'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>getInstance<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[method:ctPdS02GetInstanceReusesInstance()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1787edcc_35'>35</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_35'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>getInstance<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[method:ctPdS01GetInstanceCreatesDaoOnFirstCall()]</span></span> replaced return value with null for DAO/PetDAO::getInstance &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1787edcc_62'>62</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_62'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findPetsFor<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[method:ctPdR01ReturnsEmptyListFromJpa()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1787edcc_67'>67</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_67'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findPetsFor<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[method:ctPdR01ReturnsEmptyListFromJpa()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1787edcc_72'>72</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_72'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findPetsFor<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[method:ctPdR01ReturnsEmptyListFromJpa()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1787edcc_77'>77</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_77'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findPetsFor<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[method:ctPdR01ReturnsEmptyListFromJpa()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1787edcc_82'>82</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_82'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findPetsFor<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[method:ctPdR01ReturnsEmptyListFromJpa()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1787edcc_87'>87</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_87'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findPetsFor<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[method:ctPdR01ReturnsEmptyListFromJpa()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1787edcc_96'>96</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_96'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findPetsFor<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[method:ctPdR01ReturnsEmptyListFromJpa()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1787edcc_99'>99</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_99'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findPetsFor<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[method:ctPdR01ReturnsEmptyListFromJpa()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1787edcc_102'>102</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_102'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findPetsFor<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[method:ctPdR01ReturnsEmptyListFromJpa()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1787edcc_105'>105</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_105'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findPetsFor<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[method:ctPdR01ReturnsEmptyListFromJpa()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1787edcc_108'>108</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_108'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findPetsFor<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[method:ctPdR01ReturnsEmptyListFromJpa()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1787edcc_111'>111</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_111'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findPetsFor<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[method:ctPdR01ReturnsEmptyListFromJpa()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@1787edcc_115'>115</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@1787edcc_115'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>findPetsFor<br/><b>Killed by : </b>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#33]</span></span> replaced return value with Collections.emptyList for DAO/PetDAO::findPetsFor &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[method:ctPdR01ReturnsEmptyListFromJpa()] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[method:ctPdR02PropagatesPersistenceFailure()] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#33] (0 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#1] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#2] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#41] (0 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#43] (0 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:nonNullBoundaryValuesRemainBoundParameters(int, java.lang.Object)]/[test-template-invocation:#18] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:nonNullBoundaryValuesRemainBoundParameters(int, java.lang.Object)]/[test-template-invocation:#3] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:nonNullBoundaryValuesRemainBoundParameters(int, java.lang.Object)]/[test-template-invocation:#16] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:nonNullBoundaryValuesRemainBoundParameters(int, java.lang.Object)]/[test-template-invocation:#5] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:nonNullBoundaryValuesRemainBoundParameters(int, java.lang.Object)]/[test-template-invocation:#14] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:nonNullBoundaryValuesRemainBoundParameters(int, java.lang.Object)]/[test-template-invocation:#7] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:nonNullBoundaryValuesRemainBoundParameters(int, java.lang.Object)]/[test-template-invocation:#12] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:nonNullBoundaryValuesRemainBoundParameters(int, java.lang.Object)]/[test-template-invocation:#9] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:nonNullBoundaryValuesRemainBoundParameters(int, java.lang.Object)]/[test-template-invocation:#10] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[method:ctPdS01GetInstanceCreatesDaoOnFirstCall()] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#35] (0 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#29] (0 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#5] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#3] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#9] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#42] (0 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:nonNullBoundaryValuesRemainBoundParameters(int, java.lang.Object)]/[test-template-invocation:#2] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:nonNullBoundaryValuesRemainBoundParameters(int, java.lang.Object)]/[test-template-invocation:#17] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#36] (0 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:nonNullBoundaryValuesRemainBoundParameters(int, java.lang.Object)]/[test-template-invocation:#4] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:nonNullBoundaryValuesRemainBoundParameters(int, java.lang.Object)]/[test-template-invocation:#15] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#17] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:nonNullBoundaryValuesRemainBoundParameters(int, java.lang.Object)]/[test-template-invocation:#6] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:nonNullBoundaryValuesRemainBoundParameters(int, java.lang.Object)]/[test-template-invocation:#13] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:nonNullBoundaryValuesRemainBoundParameters(int, java.lang.Object)]/[test-template-invocation:#8] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:nonNullBoundaryValuesRemainBoundParameters(int, java.lang.Object)]/[test-template-invocation:#11] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#34] (0 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#47] (0 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#49] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#6] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#4] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#8] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#20] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#62] (0 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#22] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#45] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#14] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#37] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#39] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#18] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#50] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#31] (0 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#10] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#12] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#25] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#27] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#63] (0 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#61] (0 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#7] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#21] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#23] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#46] (0 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#15] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#38] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#19] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#53] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#30] (0 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#51] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#11] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#57] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#13] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#55] (0 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#28] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#60] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#24] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#16] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#58] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#52] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#56] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#54] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#48] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#40] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#44] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#59] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#32] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#64] (1 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:queryAndParametersForEveryCombination(int)]/[test-template-invocation:#26] (4 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[test-template:nonNullBoundaryValuesRemainBoundParameters(int, java.lang.Object)]/[test-template-invocation:#1] (126 ms)</li><li>com.trabappcorp.Adopet.unit.PetDAOTest.[engine:junit-jupiter]/[class:com.trabappcorp.Adopet.unit.PetDAOTest]/[method:ctPdS02GetInstanceReusesInstance()] (0 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.17.0
+
+</body>
+</html>

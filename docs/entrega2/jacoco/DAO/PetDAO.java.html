@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PetDAO.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Adopet</a> &gt; <a href="index.source.html" class="el_package">DAO</a> &gt; <span class="el_source">PetDAO.java</span></div><h1>PetDAO.java</h1><pre class="source lang-java linenums">/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package DAO;
+
+import java.util.ArrayList;
+import java.util.List;
+import javax.persistence.TypedQuery;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Join;
+import javax.persistence.criteria.ParameterExpression;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import modelo.Adotante;
+import modelo.FiltroAdotante;
+import modelo.Pet;
+import modelo.Variacao;
+
+/**
+ *
+ * @author Mac
+ */
+public class PetDAO extends JpaDAO&lt;Pet&gt; {
+
+    private static PetDAO instance;
+
+    public static PetDAO getInstance() {
+<span class="fc bfc" id="L31" title="All 2 branches covered.">        if (instance == null) {</span>
+<span class="fc" id="L32">            instance = new PetDAO();</span>
+        }
+
+<span class="fc" id="L35">        return instance;</span>
+    }
+
+    private PetDAO() {
+<span class="fc" id="L39">        super(Pet.class);</span>
+<span class="fc" id="L40">    }</span>
+
+    /**
+     * Busca os pets compatíveis com o filtro do adotante.
+     *
+     * A consulta é montada com a Criteria API, sem concatenar JPQL: cada campo
+     * não nulo do filtro vira uma restrição, e o valor entra sempre como
+     * parâmetro vinculado. Campos nulos não restringem a busca.
+     */
+    public List&lt;Pet&gt; findPetsFor(Adotante adotante) {
+
+<span class="fc" id="L51">        FiltroAdotante filtro = adotante.getFiltro();</span>
+
+<span class="fc" id="L53">        CriteriaBuilder cb = this.entityManager.getCriteriaBuilder();</span>
+<span class="fc" id="L54">        CriteriaQuery&lt;Pet&gt; criteria = cb.createQuery(Pet.class);</span>
+<span class="fc" id="L55">        Root&lt;Pet&gt; pet = criteria.from(Pet.class);</span>
+<span class="fc" id="L56">        Join&lt;Pet, Variacao&gt; variacao = pet.join(&quot;variacao&quot;);</span>
+
+<span class="fc" id="L58">        List&lt;Predicate&gt; restricoes = new ArrayList&lt;&gt;();</span>
+
+<span class="fc" id="L60">        Double alturaMenor = filtro.getAlturaMenor();</span>
+<span class="fc" id="L61">        ParameterExpression&lt;Double&gt; pAlturaMenor = cb.parameter(Double.class, &quot;alturaMenor&quot;);</span>
+<span class="fc bfc" id="L62" title="All 2 branches covered.">        if (alturaMenor != null) {</span>
+<span class="fc" id="L63">            restricoes.add(cb.lessThan(pet.&lt;Double&gt;get(&quot;altura&quot;), pAlturaMenor));</span>
+        }
+<span class="fc" id="L65">        Double gastoMensalMenor = filtro.getGastoMensalMenor();</span>
+<span class="fc" id="L66">        ParameterExpression&lt;Double&gt; pGastoMensalMenor = cb.parameter(Double.class, &quot;gastoMensalMenor&quot;);</span>
+<span class="fc bfc" id="L67" title="All 2 branches covered.">        if (gastoMensalMenor != null) {</span>
+<span class="fc" id="L68">            restricoes.add(cb.lessThan(pet.&lt;Double&gt;get(&quot;gastoMensal&quot;), pGastoMensalMenor));</span>
+        }
+<span class="fc" id="L70">        Double pesoMenor = filtro.getPesoMenor();</span>
+<span class="fc" id="L71">        ParameterExpression&lt;Double&gt; pPesoMenor = cb.parameter(Double.class, &quot;pesoMenor&quot;);</span>
+<span class="fc bfc" id="L72" title="All 2 branches covered.">        if (pesoMenor != null) {</span>
+<span class="fc" id="L73">            restricoes.add(cb.lessThan(pet.&lt;Double&gt;get(&quot;peso&quot;), pPesoMenor));</span>
+        }
+<span class="fc" id="L75">        String especie = filtro.getEspecie();</span>
+<span class="fc" id="L76">        ParameterExpression&lt;String&gt; pEspecie = cb.parameter(String.class, &quot;especie&quot;);</span>
+<span class="fc bfc" id="L77" title="All 2 branches covered.">        if (especie != null) {</span>
+<span class="fc" id="L78">            restricoes.add(cb.equal(variacao.get(&quot;especie&quot;), pEspecie));</span>
+        }
+<span class="fc" id="L80">        String porte = filtro.getPorte();</span>
+<span class="fc" id="L81">        ParameterExpression&lt;String&gt; pPorte = cb.parameter(String.class, &quot;porte&quot;);</span>
+<span class="fc bfc" id="L82" title="All 2 branches covered.">        if (porte != null) {</span>
+<span class="fc" id="L83">            restricoes.add(cb.equal(variacao.get(&quot;porte&quot;), pPorte));</span>
+        }
+<span class="fc" id="L85">        String raca = filtro.getRaca();</span>
+<span class="fc" id="L86">        ParameterExpression&lt;String&gt; pRaca = cb.parameter(String.class, &quot;raca&quot;);</span>
+<span class="fc bfc" id="L87" title="All 2 branches covered.">        if (raca != null) {</span>
+<span class="fc" id="L88">            restricoes.add(cb.equal(variacao.get(&quot;raca&quot;), pRaca));</span>
+        }
+
+<span class="fc" id="L91">        criteria.select(pet);</span>
+<span class="fc" id="L92">        criteria.where(restricoes.toArray(new Predicate[0]));</span>
+
+<span class="fc" id="L94">        TypedQuery&lt;Pet&gt; query = this.entityManager.createQuery(criteria);</span>
+
+<span class="fc bfc" id="L96" title="All 2 branches covered.">        if (alturaMenor != null) {</span>
+<span class="fc" id="L97">            query.setParameter(pAlturaMenor, alturaMenor);</span>
+        }
+<span class="fc bfc" id="L99" title="All 2 branches covered.">        if (gastoMensalMenor != null) {</span>
+<span class="fc" id="L100">            query.setParameter(pGastoMensalMenor, gastoMensalMenor);</span>
+        }
+<span class="fc bfc" id="L102" title="All 2 branches covered.">        if (pesoMenor != null) {</span>
+<span class="fc" id="L103">            query.setParameter(pPesoMenor, pesoMenor);</span>
+        }
+<span class="fc bfc" id="L105" title="All 2 branches covered.">        if (especie != null) {</span>
+<span class="fc" id="L106">            query.setParameter(pEspecie, especie);</span>
+        }
+<span class="fc bfc" id="L108" title="All 2 branches covered.">        if (porte != null) {</span>
+<span class="fc" id="L109">            query.setParameter(pPorte, porte);</span>
+        }
+<span class="fc bfc" id="L111" title="All 2 branches covered.">        if (raca != null) {</span>
+<span class="fc" id="L112">            query.setParameter(pRaca, raca);</span>
+        }
+
+<span class="fc" id="L115">        return query.getResultList();</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
