@@ -96,7 +96,7 @@ seguem rastreáveis.
 | --- | --- | --- |
 | 1. Melhoria dos testes unitários | Classes de teste, planilhas de casos e linha de base de cobertura (ver seção abaixo) | [`AdotantesResourceTest`](src/test/java/com/trabappcorp/Adopet/unit/AdotantesResourceTest.java) · [CSV CT-AR](docs/entrega1/testes-unitarios/casos-teste-CT-AR.csv) · [`AuthenticationResourceTest`](src/test/java/com/trabappcorp/Adopet/unit/AuthenticationResourceTest.java) · [CSV CT-AU](docs/entrega1/testes-unitarios/casos-teste-CT-AU.csv) · [`PetDAOTest`](src/test/java/com/trabappcorp/Adopet/unit/PetDAOTest.java) · [CSV CT-PD](docs/entrega1/testes-unitarios/casos-teste-CT-PD.csv) · [`docs/entrega2/jacoco-linha-de-base`](docs/entrega2/jacoco-linha-de-base) |
 | 2. Testes de integração | Classes de teste e planilhas de casos (ver tabela abaixo) | [`src/test/java/.../integration`](src/test/java/com/trabappcorp/Adopet/integration) · [`docs/entrega2/testes-integracao`](docs/entrega2/testes-integracao) · [`PetDAOIT`](src/test/java/com/trabappcorp/Adopet/integration/PetDAOIT.java) · [CSV CTI-PD](docs/entrega2/testes-integracao/casos-teste-CTI-PD.csv) |
-| 4. Testes de sistema | Testes E2E com Selenium na Lanchonete, com requisitos não funcionais de segurança (ver seção abaixo) | [`CarrinhoE2E`](https://github.com/RTV-QS/Lanchonete/blob/master/src/test/java/e2e/CarrinhoE2E.java) · [`CadastroLoginE2E`](https://github.com/RTV-QS/Lanchonete/blob/master/src/test/java/e2e/CadastroLoginE2E.java) · [screenshots](https://github.com/RTV-QS/Lanchonete/tree/master/docs/entrega2/e2e) · [PR Lanchonete#19](https://github.com/RTV-QS/Lanchonete/pull/19) |
+| 4. Testes de sistema | Testes E2E com Selenium na Lanchonete, com requisitos não funcionais de segurança (ver seção abaixo) | [`CarrinhoE2E`](https://github.com/RTV-QS/Lanchonete/blob/master/src/test/java/e2e/CarrinhoE2E.java) · [`CadastroLoginE2E`](https://github.com/RTV-QS/Lanchonete/blob/master/src/test/java/e2e/CadastroLoginE2E.java) · [`CardapioE2E`](https://github.com/RTV-QS/Lanchonete/blob/master/src/test/java/e2e/CardapioE2E.java) · [screenshots](https://github.com/RTV-QS/Lanchonete/tree/master/docs/entrega2/e2e) · [PR Lanchonete#19](https://github.com/RTV-QS/Lanchonete/pull/19) |
 | 5. Técnicas funcional, estrutural e baseada em defeitos | Cobertura de branches (JaCoCo) e escore de mutação (PIT) por classe (ver "Melhoria dos testes unitários") | [`pom.xml`](pom.xml) · [`docs/entrega2/jacoco-linha-de-base`](docs/entrega2/jacoco-linha-de-base) |
 | 6. Inspeção do código-fonte | Análise do SonarQube e correções por integrante, com prints antes e depois (ver seção abaixo) | [SonarQube Cloud](https://sonarcloud.io/project/overview?id=RTV-QS_Adopet) · [`docs/entrega2/sonar`](docs/entrega2/sonar) |
 
@@ -250,10 +250,31 @@ Os dados de cada caso também nascem com nome único por execução. O endereço
 sai de `-Dlanchonete.host`, com `localhost` como padrão, para a suíte rodar tanto no
 Codespaces quanto com os contêineres no WSL e o Maven no Windows.
 
+A classe [`CardapioE2E`](https://github.com/RTV-QS/Lanchonete/blob/master/src/test/java/e2e/CardapioE2E.java)
+automatiza a consulta do cardápio, que na Entrega 1 foi testada manualmente. A massa
+(lanches, bebidas e ingredientes, ativos e inativos) é gravada por JDBC com nomes únicos a
+cada execução, no lugar da massa fixa QA-TM do TestLink. Os casos de recarga e de cliques
+repetidos (CT-CM-09, 10 e 12) continuam manuais.
+
+| Caso | O que verifica | Resultado |
+| --- | --- | --- |
+| CT-CM-01 e 02 | Lanches ativos com nome, descrição e preço; lanche inativo fora do cardápio | Passa |
+| CT-CM-03 e 04 | Bebidas ativas com descrição, preço e tipo; bebida inativa fora do cardápio | Passa |
+| CT-CM-05 e 06 | Alternância entre Lanches, Bebidas e Porções, sem duplicar cartões | Passa |
+| CT-CM-07 e 08 | Ingredientes de cada lanche, sem contaminar o cartão do outro | Passa |
+| CT-CM-11 | Loja fechada: aviso e nenhum produto carregado | Passa |
+| CT-CM-13 | **Segurança (requisito não funcional):** nome e descrição com HTML e script são exibidos como texto, sem executar nada (XSS armazenado) | Passa |
+| CT-CM-14 | Produto com a sequência "erro" na descrição (por exemplo, "bezerro") não impede o cardápio de carregar | `@Disabled`: [Lanchonete#22](https://github.com/RTV-QS/Lanchonete/issues/22) |
+
+Rodando a suíte E2E várias vezes seguidas, o Postgres chega ao limite de conexões e todos os
+casos passam a falhar: é o defeito [Lanchonete#14](https://github.com/RTV-QS/Lanchonete/issues/14)
+(conexões nunca fechadas). Reiniciar o contêiner da aplicação libera as conexões.
+
 | Integrante | Funcionalidade | Classe de teste | Casos de teste |
 | --- | --- | --- | --- |
 | Rafaella Lenzi | Carrinho e finalização do pedido | [`CarrinhoE2E`](https://github.com/RTV-QS/Lanchonete/blob/master/src/test/java/e2e/CarrinhoE2E.java) | [CSV CT-CR](https://github.com/RTV-QS/Lanchonete/blob/master/docs/entrega1/testes-manuais/Carrinho/casos-teste-CT-CR.csv) · [screenshots](https://github.com/RTV-QS/Lanchonete/tree/master/docs/entrega2/e2e/carrinho-screenshots) |
 | Leonardo Vaz | Cadastro e login do cliente | [`CadastroLoginE2E`](https://github.com/RTV-QS/Lanchonete/blob/master/src/test/java/e2e/CadastroLoginE2E.java) | [CSV CT-AL](https://github.com/RTV-QS/Lanchonete/blob/master/docs/entrega1/testes-manuais/CadastroLogin/casos-teste-CT-AL.csv) · [screenshots](https://github.com/RTV-QS/Lanchonete/tree/master/docs/entrega2/e2e/cadastro-login-screenshots) |
+| Thiago Moutinho | Consulta do cardápio | [`CardapioE2E`](https://github.com/RTV-QS/Lanchonete/blob/master/src/test/java/e2e/CardapioE2E.java) | [CSV CT-CM](https://github.com/RTV-QS/Lanchonete/blob/master/docs/entrega1/testes-manuais/Cardapio/casos-teste-CT-CM.csv) · [screenshots](https://github.com/RTV-QS/Lanchonete/tree/master/docs/entrega2/e2e/cardapio-screenshots) |
 
 ### Defeitos encontrados
 
@@ -274,6 +295,7 @@ Entrega 1 ([Adopet#3](https://github.com/RTV-QS/Adopet/issues/3) e
 | Issue | Resumo | Caso de teste |
 | --- | --- | --- |
 | [Lanchonete#20](https://github.com/RTV-QS/Lanchonete/issues/20) | Pedido é registrado em nome do cliente informado na requisição, não do cliente logado | CT-CR-19 |
+| [Lanchonete#22](https://github.com/RTV-QS/Lanchonete/issues/22) | Cardápio inteiro deixa de carregar quando algum produto tem "erro" no nome ou na descrição | CT-CM-14 |
 
 Os casos CT-CR-08, CT-AL-07 e CT-AL-17 confirmam, no teste de sistema, defeitos já abertos
 na Entrega 1 ([Lanchonete#1](https://github.com/RTV-QS/Lanchonete/issues/1),
