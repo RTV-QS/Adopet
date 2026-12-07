@@ -5,11 +5,15 @@
  */
 package DAO;
 
-import java.util.Date;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
-import javax.persistence.EntityManager;
 import javax.persistence.TypedQuery;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Join;
+import javax.persistence.criteria.ParameterExpression;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 import modelo.Adotante;
 import modelo.FiltroAdotante;
 import modelo.Pet;
@@ -35,66 +39,80 @@ public class PetDAO extends JpaDAO<Pet> {
         super(Pet.class);
     }
 
+    /**
+     * Busca os pets compatíveis com o filtro do adotante.
+     *
+     * A consulta é montada com a Criteria API, sem concatenar JPQL: cada campo
+     * não nulo do filtro vira uma restrição, e o valor entra sempre como
+     * parâmetro vinculado. Campos nulos não restringem a busca.
+     */
     public List<Pet> findPetsFor(Adotante adotante) {
 
         FiltroAdotante filtro = adotante.getFiltro();
 
-        String queryWhere = "";
+        CriteriaBuilder cb = this.entityManager.getCriteriaBuilder();
+        CriteriaQuery<Pet> criteria = cb.createQuery(Pet.class);
+        Root<Pet> pet = criteria.from(Pet.class);
+        Join<Pet, Variacao> variacao = pet.join("variacao");
+
+        List<Predicate> restricoes = new ArrayList<>();
 
         Double alturaMenor = filtro.getAlturaMenor();
+        ParameterExpression<Double> pAlturaMenor = cb.parameter(Double.class, "alturaMenor");
         if (alturaMenor != null) {
-            queryWhere += " AND P.altura<:alturaMenor";
+            restricoes.add(cb.lessThan(pet.<Double>get("altura"), pAlturaMenor));
         }
         Double gastoMensalMenor = filtro.getGastoMensalMenor();
+        ParameterExpression<Double> pGastoMensalMenor = cb.parameter(Double.class, "gastoMensalMenor");
         if (gastoMensalMenor != null) {
-            queryWhere += " AND P.gastoMensal<:gastoMensalMenor";
+            restricoes.add(cb.lessThan(pet.<Double>get("gastoMensal"), pGastoMensalMenor));
         }
         Double pesoMenor = filtro.getPesoMenor();
+        ParameterExpression<Double> pPesoMenor = cb.parameter(Double.class, "pesoMenor");
         if (pesoMenor != null) {
-            queryWhere += " AND P.peso<:pesoMenor";
+            restricoes.add(cb.lessThan(pet.<Double>get("peso"), pPesoMenor));
         }
         String especie = filtro.getEspecie();
+        ParameterExpression<String> pEspecie = cb.parameter(String.class, "especie");
         if (especie != null) {
-            queryWhere += " AND V.especie=:especie";
+            restricoes.add(cb.equal(variacao.get("especie"), pEspecie));
         }
         String porte = filtro.getPorte();
+        ParameterExpression<String> pPorte = cb.parameter(String.class, "porte");
         if (porte != null) {
-            queryWhere += " AND V.porte=:porte";
+            restricoes.add(cb.equal(variacao.get("porte"), pPorte));
         }
         String raca = filtro.getRaca();
+        ParameterExpression<String> pRaca = cb.parameter(String.class, "raca");
         if (raca != null) {
-            queryWhere += " AND V.raca=:raca";
+            restricoes.add(cb.equal(variacao.get("raca"), pRaca));
         }
 
-        if (queryWhere.length() > 0) {
-            queryWhere = "WHERE 1=1 " + queryWhere;
-        }
+        criteria.select(pet);
+        criteria.where(restricoes.toArray(new Predicate[0]));
 
-        TypedQuery<Pet> query = this.entityManager
-                .createQuery("SELECT P FROM " + this.entity.getName() + " P JOIN P.variacao V " + queryWhere, Pet.class);
+        TypedQuery<Pet> query = this.entityManager.createQuery(criteria);
 
         if (alturaMenor != null) {
-            query.setParameter("alturaMenor", alturaMenor);
+            query.setParameter(pAlturaMenor, alturaMenor);
         }
         if (gastoMensalMenor != null) {
-            query.setParameter("gastoMensalMenor", gastoMensalMenor);
+            query.setParameter(pGastoMensalMenor, gastoMensalMenor);
         }
         if (pesoMenor != null) {
-            query.setParameter("pesoMenor", pesoMenor);
+            query.setParameter(pPesoMenor, pesoMenor);
         }
         if (especie != null) {
-            query.setParameter("especie", especie);
+            query.setParameter(pEspecie, especie);
         }
         if (porte != null) {
-            query.setParameter("porte", porte);
+            query.setParameter(pPorte, porte);
         }
         if (raca != null) {
-            query.setParameter("raca", raca);
+            query.setParameter(pRaca, raca);
         }
 
-        List<Pet> petsEncontrados = query.getResultList();
-
-        return petsEncontrados;
+        return query.getResultList();
     }
 
 }
