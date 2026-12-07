@@ -94,8 +94,8 @@ seguem rastreáveis.
 
 | Item | Artefato | Link |
 | --- | --- | --- |
-| 1. Melhoria dos testes unitários | Classes de teste, planilhas de casos e linha de base de cobertura (ver seção abaixo) | [`AdotantesResourceTest`](src/test/java/com/trabappcorp/Adopet/unit/AdotantesResourceTest.java) · [CSV CT-AR](docs/entrega1/testes-unitarios/casos-teste-CT-AR.csv) · [`AuthenticationResourceTest`](src/test/java/com/trabappcorp/Adopet/unit/AuthenticationResourceTest.java) · [CSV CT-AU](docs/entrega1/testes-unitarios/casos-teste-CT-AU.csv) · [`docs/entrega2/jacoco-linha-de-base`](docs/entrega2/jacoco-linha-de-base) |
-| 2. Testes de integração | Classes de teste e planilhas de casos (ver tabela abaixo) | [`src/test/java/.../integration`](src/test/java/com/trabappcorp/Adopet/integration) · [`docs/entrega2/testes-integracao`](docs/entrega2/testes-integracao) |
+| 1. Melhoria dos testes unitários | Classes de teste, planilhas de casos e linha de base de cobertura (ver seção abaixo) | [`AdotantesResourceTest`](src/test/java/com/trabappcorp/Adopet/unit/AdotantesResourceTest.java) · [CSV CT-AR](docs/entrega1/testes-unitarios/casos-teste-CT-AR.csv) · [`AuthenticationResourceTest`](src/test/java/com/trabappcorp/Adopet/unit/AuthenticationResourceTest.java) · [CSV CT-AU](docs/entrega1/testes-unitarios/casos-teste-CT-AU.csv) · [`PetDAOTest`](src/test/java/com/trabappcorp/Adopet/unit/PetDAOTest.java) · [CSV CT-PD](docs/entrega1/testes-unitarios/casos-teste-CT-PD.csv) · [`docs/entrega2/jacoco-linha-de-base`](docs/entrega2/jacoco-linha-de-base) |
+| 2. Testes de integração | Classes de teste e planilhas de casos (ver tabela abaixo) | [`src/test/java/.../integration`](src/test/java/com/trabappcorp/Adopet/integration) · [`docs/entrega2/testes-integracao`](docs/entrega2/testes-integracao) · [`PetDAOIT`](src/test/java/com/trabappcorp/Adopet/integration/PetDAOIT.java) · [CSV CTI-PD](docs/entrega2/testes-integracao/casos-teste-CTI-PD.csv) |
 | 4. Testes de sistema | Testes E2E com Selenium na Lanchonete, com requisitos não funcionais de segurança (ver seção abaixo) | [`CarrinhoE2E`](https://github.com/RTV-QS/Lanchonete/blob/master/src/test/java/e2e/CarrinhoE2E.java) · [`CadastroLoginE2E`](https://github.com/RTV-QS/Lanchonete/blob/master/src/test/java/e2e/CadastroLoginE2E.java) · [screenshots](https://github.com/RTV-QS/Lanchonete/tree/master/docs/entrega2/e2e) · [PR Lanchonete#19](https://github.com/RTV-QS/Lanchonete/pull/19) |
 | 5. Técnicas funcional, estrutural e baseada em defeitos | Cobertura de branches (JaCoCo) e escore de mutação (PIT) por classe (ver "Melhoria dos testes unitários") | [`pom.xml`](pom.xml) · [`docs/entrega2/jacoco-linha-de-base`](docs/entrega2/jacoco-linha-de-base) |
 | 6. Inspeção do código-fonte | Análise do SonarQube e correções por integrante, com prints antes e depois (ver seção abaixo) | [SonarQube Cloud](https://sonarcloud.io/project/overview?id=RTV-QS_Adopet) · [`docs/entrega2/sonar`](docs/entrega2/sonar) |
@@ -149,6 +149,27 @@ pelo defeito [Adopet#13](https://github.com/RTV-QS/Adopet/issues/13): com ele ha
 a cobertura de linhas vai a 100% (99/99). Dos dois mutantes sobreviventes, um é esse mesmo
 trecho sem cobertura, e o outro remove um `System.out.println(ex)` de bloco `catch`.
 
+O `PetDAOTest` passou de 84 para 86 execuções (CT-PD-C0 a C63, CT-PD-L, CT-PD-R01 e R02,
+CT-PD-S01 e S02). A inspeção do SonarQube (item 6) trocou o JPQL concatenado do `findPetsFor`
+pela Criteria API, e a suíte acompanhou: o oráculo deixou de ser o texto do JPQL e passou a
+ser a estrutura da consulta. Com dublês do Mockito para `EntityManager`, `CriteriaBuilder`,
+`CriteriaQuery`, `Root`, `Join`, `Path`, `ParameterExpression`, `Predicate` e `TypedQuery`
+(e `mockStatic` do `EntityManagerSingleton`), cada caso confere qual restrição foi criada,
+sobre qual atributo, com qual operador (`lessThan` ou `equal`), em que ordem, e que o valor
+do filtro entra só como parâmetro vinculado, com o valor exato. Todos os casos conferem
+também que nenhuma consulta é montada como texto. Os dois casos novos (CT-PD-S01 e S02)
+cobrem as duas arestas do `getInstance`, que a linha de base apontava como não exercitadas.
+
+| `PetDAO` | Linha de base | Atual | Meta |
+| --- | --- | --- | --- |
+| Cobertura de branches (todas-arestas), JaCoCo | 0% (0/28) | 100% (26/26) | ≥ 80% |
+| Escore de mutação, PIT | — | 100% (15/15) | ≥ 80% |
+
+O total de arestas caiu de 28 para 26 porque a correção do Sonar mudou o código: as duas
+arestas do `if (queryWhere.length() > 0)`, que decidia se o `WHERE 1=1` entrava no JPQL,
+deixaram de existir. Antes da correção, a suíte da Entrega 1 ficava em 93% das arestas
+(26/28) e 88% de escore de mutação (15/17); o que faltava era o `getInstance`.
+
 ### Testes de integração (Adopet)
 
 Os testes de integração (`*IT.java`) rodam pelo `maven-failsafe-plugin`, na fase
@@ -172,9 +193,18 @@ que apontam defeito ficam com `@Disabled` referenciando a issue. A cobertura dos
 de integração sai num relatório separado, em target/site/jacoco-it. Na AdotantesResource,
 eles alcançam 96% dos branches (29/30) e 86% das linhas (68/79).
 
+O `PetDAOIT` (CTI-PD-01 a CTI-PD-09) executa o `findPetsFor` de verdade, pelo Hibernate até
+o H2, incluindo o JOIN entre `Pet` e `Variacao`. É ele que mostra que a troca do JPQL
+concatenado pela Criteria API manteve o comportamento: os nove casos passam tanto com o
+código original quanto com o corrigido. Os casos CTI-PD-04 a 06 confirmam que os limites
+(`alturaMenor`, `pesoMenor`, `gastoMensalMenor`) são estritos, e o CTI-PD-09 manda um valor
+de injeção (`x' OR '1'='1`) no filtro de espécie e confere que ele é tratado como dado. Na
+`PetDAO`, os ITs alcançam 100% dos branches (26/26).
+
 | Integrante | Classe sob teste | Classe de teste | Casos de teste |
 | --- | --- | --- | --- |
 | Rafaella Lenzi | `AdotantesResource` | [`AdotantesResourceIT`](src/test/java/com/trabappcorp/Adopet/integration/AdotantesResourceIT.java) | [CSV CTI-AR](docs/entrega2/testes-integracao/casos-teste-CTI-AR.csv) |
+| Thiago Moutinho | `PetDAO` | [`PetDAOIT`](src/test/java/com/trabappcorp/Adopet/integration/PetDAOIT.java) | [CSV CTI-PD](docs/entrega2/testes-integracao/casos-teste-CTI-PD.csv) |
 
 ### Testes de sistema (Lanchonete)
 
@@ -265,3 +295,4 @@ produção.
 | --- | --- | --- | --- | --- | --- |
 | [`JpaDAO`](src/main/java/DAO/JpaDAO.java) | Rafaella Lenzi | `merge` descartava o retorno de `EntityManager.merge` (defeito latente, sem chamadores atuais); `ex.printStackTrace()` nos blocos `catch` | `merge` passou a devolver a entidade gerenciada; `java.util.logging.Logger` nos métodos com rollback; `try/catch` redundante removido de `removeById` | [antes](docs/entrega2/sonar/jpadao-antes.png) · [depois](docs/entrega2/sonar/jpadao-depois.png) | [#26](https://github.com/RTV-QS/Adopet/pull/26) |
 | [`AuthenticationResource`](src/main/java/com/trabappcorp/Adopet/AuthenticationResource.java) e [`AuthorizeFilter`](src/main/java/filters/AuthorizeFilter.java) | Leonardo Vaz | Segredo do JWT fixo no código e repetido nas duas classes (`java:S6437`, BLOCKER: “Credentials should not be hard-coded”) | Segredo externalizado em [`ChaveJwt`](src/main/java/Utils/ChaveJwt.java), resolvido por propriedade de sistema ou variável de ambiente, com chave aleatória e aviso em log quando não há configuração; as duas classes passaram a usar `ChaveJwt.get()` | [antes](docs/entrega2/sonar/jwt-antes.png) · depois: a anexar | a abrir |
+| [`PetDAO`](src/main/java/DAO/PetDAO.java) | Thiago Moutinho | `findPetsFor` montava o JPQL concatenando trechos de texto e o nome da entidade (`java:S2077`, MAJOR: “Make sure using a dynamically formatted SQL query is safe here”). Os valores do filtro já iam por `setParameter`, então não havia injeção explorável, mas a consulta dependia de cada trecho concatenado continuar seguro | Consulta reescrita com a Criteria API: cada filtro não nulo vira um `Predicate` (`lessThan` ou `equal`) e o valor entra como `ParameterExpression`; nenhum JPQL é montado como texto. Comportamento conferido pelo [`PetDAOIT`](src/test/java/com/trabappcorp/Adopet/integration/PetDAOIT.java), que passa com o código antes e depois | antes: a anexar · depois: a anexar | a abrir |
